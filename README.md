@@ -84,4 +84,5 @@ The build takes a few minutes on 4 cores once Mathlib is downloaded. Its output 
   and C35. C11×C5×C5 is not the order 275 group studied in `order-275/`, which is not commutative. Only part of the
   description was read, from screenshots that stop at its summary table. That part does not mention C5×C5×C5 or any
   group of order 125. Its claims were not checked here.
-- **Not read:** the repository `LING71671/moore57` could not be opened, so any overlap with it is unknown.
+- **Not read:** the repository `LING71671/moore57` was not publicly accessible when checked on 29 December 2026, so its
+  contents, and any overlap with this work, are unknown.
