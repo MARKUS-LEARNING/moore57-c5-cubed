@@ -8,8 +8,6 @@ import Mathlib.Tactic
 `T` is the group C5×C5×C5, written additively. A graph is a relation `adj` on a finite type `W`.
 No outside results are assumed: everything is proved from the definition.
 -/
-set_option linter.all false
-set_option linter.deprecated false
 namespace Moore57
 open Finset Matrix
 

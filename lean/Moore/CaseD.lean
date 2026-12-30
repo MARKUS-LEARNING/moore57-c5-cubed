@@ -1,7 +1,5 @@
 import Moore.Four
 /-! # Case D: some plane fixes 50 points -/
-set_option linter.all false
-set_option linter.deprecated false
 namespace Moore57
 open Finset
 attribute [local irreducible] line plane

@@ -2,8 +2,6 @@ import FourRow.Core
 import Mathlib.Tactic
 import Mathlib.Data.Nat.Bitwise
 /-! # Soundness of the search functions -/
-set_option linter.all false
-set_option linter.deprecated false
 namespace FourRow
 
 theorem force_eq (x : ℕ) (k : ℕ → ℕ) : force x k = k x := by cases x <;> rfl
@@ -45,24 +43,24 @@ theorem run_succ (f A S s : ℕ) : run J nb it leaf (f+1) A S s =
   · rfl
   · have h1 : Nat.beq s 0 = false := by
       rw [← Bool.not_eq_true, Nat.beq_eq]; omega
-    rw [h1, if_neg hs.ne']
+    rw [h1, ite_eq_right hs.ne']
     cases S with
     | zero => rfl
     | succ S =>
-      rw [if_neg (Nat.succ_ne_zero S)]
-      simp only [force_eq, cond_false]
+      rw [ite_eq_right (Nat.succ_ne_zero S)]
+      simp only [force_eq, Bool.cond_false]
       by_cases h2 : s % 128 < J
       · have h3 : Nat.blt (s.mod 128) J = true := by
           rw [Nat.blt_eq]; exact h2
-        rw [if_pos h2, h3]; rfl
+        rw [ite_eq_left h2, h3]; rfl
       · have h3 : Nat.blt (s.mod 128) J = false := by
           rw [← Bool.not_eq_true, Nat.blt_eq]; exact h2
-        rw [if_neg h2, h3]; rfl
+        rw [ite_eq_right h2, h3]; rfl
 
 theorem run_zero (f A S : ℕ) : run J nb it leaf f A S 0 = 0 := by
   cases f with
   | zero => rfl
-  | succ f => rw [run_succ, if_pos rfl]
+  | succ f => rw [run_succ, ite_eq_left rfl]
 
 variable (Sol : ℕ → Prop)
   (hit : ∀ j < J, ∃ o, Sol o ∧ (it >>> (200*j)).testBit o)
@@ -99,7 +97,7 @@ theorem enter_sound (f A s : ℕ) (hA : ∀ o, Sol o → A.testBit o) :
   cases h0 : Nat.beq s 0 with
   | true => rfl
   | false =>
-    simp only [cond_false]
+    simp only [Bool.cond_false]
     cases h : Nat.blt (s.mod 128) J with
     | false => exact hleaf _ _ hA
     | true =>

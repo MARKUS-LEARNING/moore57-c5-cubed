@@ -1,8 +1,6 @@
 import FourRow.Sound2
 import FourRow.Reps
 /-! # Soundness of the third-row leaves and of the whole search -/
-set_option linter.all false
-set_option linter.deprecated false
 namespace FourRow
 
 theorem phi_code (m f t0 t1 : ℕ) (p : Cell) : phi m f t0 t1 (code p) =
@@ -16,20 +14,20 @@ theorem phi_code (m f t0 t1 : ℕ) (p : Cell) : phi m f t0 t1 (code p) =
   rcases Nat.mod_two_eq_zero_or_one f with hf | hf <;> cases s
   · simp only [phi, code, act, hf, Bool.toNat_false, Bool.false_xor]
     rw [show (5*0+v.val)/5 = 0 by omega, show (5*0+v.val)%5 = v.val by omega]
-    simp only [Bool.false_eq_true, if_false, e1]
+    simp only [Bool.false_eq_true, ite_false, e1]
     simp [hf]
   · simp only [phi, code, act, hf, Bool.toNat_true, Bool.true_xor]
     rw [show (5*1+v.val)/5 = 1 by omega, show (5*1+v.val)%5 = v.val by omega]
-    simp only [if_true, e1]
+    simp only [ite_true, e1]
     have : (1 + f) % 2 = 1 := by omega
     simp [this]
   · simp only [phi, code, act, hf, Bool.toNat_false, Bool.false_xor]
     rw [show (5*0+v.val)/5 = 0 by omega, show (5*0+v.val)%5 = v.val by omega]
-    simp only [Bool.false_eq_true, if_false, e1]
+    simp only [Bool.false_eq_true, ite_false, e1]
     simp [hf]
   · simp only [phi, code, act, hf, Bool.toNat_true, Bool.true_xor]
     rw [show (5*1+v.val)/5 = 1 by omega, show (5*1+v.val)%5 = v.val by omega]
-    simp only [if_true, e1]
+    simp only [ite_true, e1]
     have : (1 + f) % 2 = 0 := by omega
     simp [this]
 

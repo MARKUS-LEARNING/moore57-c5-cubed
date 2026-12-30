@@ -8,8 +8,6 @@ import Mathlib.Algebra.Group.Subgroup.Basic
 The statements below use only Mathlib's own definitions: simple graphs, graph isomorphisms `G ≃g G`,
 strongly regular graphs, and the group `Multiplicative (ZMod 5 × ZMod 5 × ZMod 5)`, which is C5×C5×C5.
 -/
-set_option linter.all false
-set_option linter.deprecated false
 open Finset
 
 namespace Moore57
@@ -43,7 +41,7 @@ theorem moore_isSRG {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) 
       · by_cases ha : G.Adj u v
         · simp [hv, ha]
         · obtain ⟨a, h1, h2⟩ := hdiam u v (Ne.symm hv) ha
-          simp only [hv, ha, or_self, if_false, zero_add]
+          simp only [hv, ha, or_self, ite_false, zero_add]
           exact card_pos.2 ⟨a, by simp [h1, h2]⟩
     have htot : ∑ v, ((if v = u then 57 else 0) + if G.Adj u v ∨ v = u then 0 else 1) = ∑ v, c u v := by
       rw [hsum, sum_add_distrib]
@@ -54,7 +52,7 @@ theorem moore_isSRG {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) 
         · subst hv; simp
         · by_cases ha : G.Adj u v <;> simp [hv, ha]
       rw [sum_add_distrib, ← card_filter, hdeg] at h1
-      simp only [sum_ite_eq', mem_univ, if_true] at h1 ⊢
+      simp only [sum_ite_eq', mem_univ, ite_true] at h1 ⊢
       omega
     intro v hv
     have := (sum_eq_sum_iff_of_le hlow).1 htot v (mem_univ _)
@@ -65,8 +63,8 @@ theorem moore_isSRG {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) 
     rw [Fintype.card_subtype]
     congr 1; 
   refine ⟨hcard, hreg, fun u v h => ?_, fun u v hne h => ?_⟩
-  · rw [hcn, key u v h.ne, if_pos h]
-  · rw [hcn, key u v hne, if_neg h]
+  · rw [hcn, key u v h.ne, ite_eq_left h]
+  · rw [hcn, key u v hne, ite_eq_right h]
 
 /-- **Main theorem.** No injective homomorphism from C5×C5×C5 to the symmetry group of a strongly regular graph
 with parameters (3250, 57, 0, 1), that is, of a Moore graph of degree 57. -/

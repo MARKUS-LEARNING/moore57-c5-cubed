@@ -2,8 +2,6 @@ import FourRow.Sound1
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Data.Fintype.Card
 /-! # Rows of signed residues, and how symmetries act on them -/
-set_option linter.all false
-set_option linter.deprecated false
 namespace FourRow
 
 /-- An entry: a side and a residue mod 5. -/
@@ -231,24 +229,24 @@ theorem check4_sound (r s : ℕ) (x : Row) (hx : ∀ c < 20, dig r c = ext x c) 
     by_cases e0 : c = 0
     · subst e0
       have u0' : u ⟨0, hc⟩ = (false, 0) := u0
-      rw [code_zero _ u0', show Nat.beq 0 0 = true from rfl, cond_true]; rfl
+      rw [code_zero _ u0', show Nat.beq 0 0 = true from rfl, Bool.cond_true]; rfl
     · have b0 : Nat.beq c 0 = false := by rw [← Bool.not_eq_true, Nat.beq_eq]; exact e0
-      rw [b0, cond_false]
+      rw [b0, Bool.cond_false]
       by_cases e1 : c < k
       · have b1 : Nat.blt c k = true := by rw [Nat.blt_eq]; exact e1
-        rw [b1, cond_true]
+        rw [b1, Bool.cond_true]
         have := code_side0 _ (ult c hc e1)
         generalize code (u ⟨c, hc⟩) = y at *
         interval_cases y <;> rfl
       · have b1 : Nat.blt c k = false := by rw [← Bool.not_eq_true, Nat.blt_eq]; exact e1
-        rw [b1, cond_false]
+        rw [b1, Bool.cond_false]
         by_cases e2 : c = k
         · have b2 : Nat.beq c k = true := by rw [Nat.beq_eq]; exact e2
-          rw [b2, cond_true]
+          rw [b2, Bool.cond_true]
           have : u ⟨c, hc⟩ = (true, 0) := by rw [← uk]; congr 1; exact Fin.ext e2
           rw [code_five _ this]; rfl
         · have b2 : Nat.beq c k = false := by rw [← Bool.not_eq_true, Nat.beq_eq]; exact e2
-          rw [b2, cond_false]
+          rw [b2, Bool.cond_false]
           have := code_lt (u ⟨c, hc⟩)
           generalize code (u ⟨c, hc⟩) = y at *
           interval_cases y <;> rfl
