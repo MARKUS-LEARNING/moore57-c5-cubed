@@ -1,0 +1,3 @@
+candidates 416400
+sign masks 2126
+pairs tested 27890576000 compatible pairs (= 4-row systems) 0

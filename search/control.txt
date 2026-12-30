@@ -1,0 +1,1 @@
+Second program with only the first 2 of 4 conditions switched on: 16,971,180 compatible pairs (so it does report hits). With all 4: 0.
