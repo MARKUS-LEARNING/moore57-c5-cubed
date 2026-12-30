@@ -11,7 +11,7 @@ isomorphic to C5×C5×C5 (order 125).
 |---|---|
 | Is the proof checked? | Yes. Lean accepts it with only its three standard axioms, no `sorry` and no `native_decide`. |
 | Does it assume results from papers? | No. What is not in Mathlib is proved here. |
-| Is it new? | It appears to be. Searches of arXiv, Zenodo and GitHub on 29 December 2026 found no earlier exclusion of this group. They could have missed one. |
+| Is it new? | It appears to be. Searches of arXiv, Zenodo and GitHub on 29 December 2026 found no earlier exclusion of this group. They could have missed one, and one repository could not be read (see [Related work](#related-work)). |
 | Has an expert reviewed it? | No. Neither the statement nor the claim of novelty has been reviewed. |
 | How was it made? | With heavy use of AI (artificial intelligence): Claude, made by Anthropic, did the searches, the proof and the Lean code. |
 
@@ -79,3 +79,9 @@ The build takes a few minutes on 4 cores once Mathlib is downloaded. Its output 
   three cases for the order 275 group.
   The work in `order-275/` reached the same two exclusions separately and later, so the credit is Correia's.
   The third case is not settled here.
+- V3R1T4S [pull request 770](https://github.com/elder-plinius/V3R1T4S/pull/770), a submission dated 26 October 2026 and
+  since closed. It claims to exclude C11×C5×C5 (order 275) and C7×C5×C5 (order 175), and gives restrictions on C55, C65
+  and C35. C11×C5×C5 is not the order 275 group studied in `order-275/`, which is not commutative. Only part of the
+  description was read, from screenshots that stop at its summary table. That part does not mention C5×C5×C5 or any
+  group of order 125. Its claims were not checked here.
+- **Not read:** the repository `LING71671/moore57` could not be opened, so any overlap with it is unknown.
