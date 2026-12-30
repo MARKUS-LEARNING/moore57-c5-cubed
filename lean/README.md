@@ -1,7 +1,8 @@
-# Symmetry groups that a degree 57 Moore graph cannot have: Lean proofs
+# Symmetries of a degree 57 Moore graph: Lean proofs
 
 Lean 4.37.1, Mathlib tag v4.37.1 (commit 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf).
-Build: `lake exe cache get && lake build` (about 6 minutes on 4 cores, after Mathlib is downloaded).
+Build: `lake exe cache get && lake build` (about 20 minutes on 4 cores, after Mathlib is downloaded).
+`lake build Moore Moore135` checks only the first two results, in about 6 minutes.
 
 ## Final theorems
 
@@ -15,10 +16,17 @@ Order 135 (Moore135/Main.lean)
 - `Moore57.no_comm_135_subgroup`: for the same graphs G, no subgroup of `G ≃g G` of order 135 is commutative.
 - `Moore57.no_comm_135`: the same for injective homomorphisms, with G strongly regular (3250, 57, 0, 1).
 
+C25⋊C5 (Moore125/Main.lean). A narrowing result: the group is not excluded.
+- `Moore57.C25C5_free`: for the same graphs G, let a, b in `G ≃g G` satisfy a^25 = 1, a^5 ≠ 1, b^5 = 1, b a b⁻¹ = a^6. Then no
+  element of the subgroup they generate, except 1, fixes a point.
+
 ## What it relies on
-- Axioms: propext, Classical.choice, Quot.sound (Lean's standard three). No `sorry`, no `native_decide`, no added axiom.
+- No `sorry` anywhere.
+- C5 x C5 x C5 and order 135: only propext, Classical.choice, Quot.sound (Lean's standard three). No `native_decide`, no added axiom.
+- C25⋊C5: the same three, and `native_decide` 64 times (Moore125/Run0 to Run7). So this proof also trusts Lean's compiler.
+  The search program that it runs is proved correct in Moore125/Sound.lean.
 - Outside results: none assumed. Everything not in Mathlib is proved in these files.
-- To trust it, read the statements in Moore/Main.lean and Moore135/Main.lean. They use only Mathlib definitions.
+- To trust it, read the statements in Moore/Main.lean, Moore135/Main.lean and Moore125/Main.lean. They use only Mathlib definitions.
 
 ## Files
 | File | Content |
@@ -37,7 +45,14 @@ Order 135 (Moore135/Main.lean)
 | Moore135/Act.lean | trace facts and orbits, for any finite commutative group |
 | Moore135/Fixed.lean | what the elements of a commutative group of order 135 fix |
 | Moore135/Main.lean | the count modulo 3, and the final theorems for order 135 |
+| Moore125/Basic.lean | an order 5 symmetry fixes 0, 5 or 50 points; free actions and divisibility |
+| Moore125/Pattern.lean, Moore125/Table.lean | five disjoint 50-point graphs give a five-step table of size 10 |
+| Moore125Search/Search.lean | the search program for such a table; compiled, so that it runs at full speed |
+| Moore125/Sound.lean | the search program is correct |
+| Moore125/Run0-7, Moore125/NoTable.lean | the search, in 64 parts, and its conclusion: no such table |
+| Moore125/C25C5.lean | the group argument |
+| Moore125/Main.lean | final theorem for C25⋊C5 |
 
-`Moore135` stands alone. It repeats some definitions of `Moore` under the same names, so do not import both in one file.
+`Moore125` builds on `Moore`. `Moore135` stands alone. It repeats some definitions of `Moore` under the same names, so do not import both in one file.
 
 The certificates come from ../search/gen.cpp and ../search/mkdata.py, which need not be trusted.

@@ -1,10 +1,15 @@
 # Symmetries that a degree 57 Moore graph cannot have
 
-Computer-checked proofs, in Lean 4, of two results about a Moore graph of degree 57 and diameter 2:
+Computer-checked proofs, in Lean 4, about a Moore graph of degree 57 and diameter 2. Two results exclude groups of symmetries:
 
 1. It has no group of symmetries isomorphic to **C5×C5×C5** (order 125).
 2. It has no **commutative group of order 135**. That covers C135, C45×C3 and C15×C3×C3. The two non-commutative groups of
    order 135 are still open.
+
+A third result narrows a case without closing it, and its proof also trusts Lean's compiler:
+
+3. If the group **C25⋊C5** (order 125) acts on the graph, no element except the identity fixes a point. The group itself is
+   **not** excluded.
 
 **This does not settle whether the graph exists.** That question, open since Hoffman and Singleton (1960), stays open.
 
@@ -12,9 +17,10 @@ Computer-checked proofs, in Lean 4, of two results about a Moore graph of degree
 
 | Question | Answer |
 |---|---|
-| Are the proofs checked? | Yes. Lean accepts both with only its three standard axioms, no `sorry` and no `native_decide`. |
+| Are the proofs checked? | Yes. Lean accepts all three, with no `sorry`. |
+| What do they trust? | Results 1 and 2: only Lean's three standard axioms, no `native_decide`. Result 3 also trusts Lean's compiler, because it uses `native_decide` to run one computer search (see [order-125](order-125/README.md#what-it-relies-on)). |
 | Do they assume results from papers? | No. What is not in Mathlib is proved here. |
-| Are they new? | They appear to be. Searches of arXiv, Zenodo and GitHub on 29 December 2026 (C5×C5×C5) and 30 December 2026 (order 135) found no earlier exclusion of these groups. The searches could have missed one, and one repository could not be read (see [Related work](#related-work)). |
+| Are they new? | They appear to be. Searches of arXiv, Zenodo and GitHub on 29 December 2026 (C5×C5×C5) and 30 December 2026 (order 135) found no earlier exclusion of these groups. For C25⋊C5, no earlier statement of result 3 was found on 30 December 2026, but parts of its proof are not new (see [order-125](order-125/README.md#earlier-work)). The searches could have missed one, and one repository could not be read (see [Related work](#related-work)). |
 | Has an expert reviewed them? | No. Neither the statements nor the claims of novelty have been reviewed. |
 | How were they made? | With heavy use of AI (artificial intelligence): Claude, made by Anthropic, did the searches, the proofs and the Lean code. |
 
@@ -27,7 +33,8 @@ two points that are not joined have a common neighbour. Counting out from one po
 Hoffman and Singleton showed that a Moore graph of diameter 2 must have degree 2, 3, 7 or 57. The first three exist:
 the pentagon, the Petersen graph and the Hoffman–Singleton graph. Nobody knows about 57.
 
-One way in is to ask which symmetries such a graph could have. This repository rules out four candidate groups.
+One way in is to ask which symmetries such a graph could have. This repository rules out four
+candidate groups, and narrows a fifth.
 
 ## The theorems
 
@@ -62,6 +69,24 @@ In words: for the same kind of graph `G`, no subgroup of its symmetries has 135 
 
 [order-135/README.md](order-135/README.md) gives the argument, which is short, and says what is still open at this order.
 
+### C25⋊C5: only without fixed points
+
+From [`lean/Moore125/Main.lean`](lean/Moore125/Main.lean):
+
+```lean
+theorem Moore57.C25C5_free {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hcard : Fintype.card V = 3250) (hreg : G.IsRegularOfDegree 57)
+    (hdiam : ∀ u v, u ≠ v → ¬ G.Adj u v → ∃ c, G.Adj u c ∧ G.Adj v c) (a b : G ≃g G)
+    (a25 : a^25 = 1) (a5 : a^5 ≠ 1) (b5 : b^5 = 1) (rel : b*a*b⁻¹ = a^6) :
+    ∀ g ∈ Subgroup.closure {a, b}, g ≠ 1 → ∀ v, g v ≠ v
+```
+
+In words: for the same kind of graph `G`, let `a` and `b` be symmetries that generate a copy of C25⋊C5. Then every element of
+that group except the identity moves every point.
+
+This is a narrowing result: whether C25⋊C5 can act in that way stays open. [order-125/README.md](order-125/README.md) gives the
+argument and says exactly what the proof trusts.
+
 ## Check it yourself
 
 You need [elan](https://github.com/leanprover/elan), the Lean version manager.
@@ -72,8 +97,11 @@ lake exe cache get
 lake build
 ```
 
-The build takes a few minutes on 4 cores once Mathlib is downloaded. Its output lists the axioms each final theorem uses:
-`propext`, `Classical.choice` and `Quot.sound`.
+The build takes about 20 minutes on 4 cores once Mathlib is downloaded. Most of that is the search for C25⋊C5. To check only the
+first two results, which takes a few minutes, run `lake build Moore Moore135` instead.
+
+The output lists the axioms each final theorem uses. For the first two results they are `propext`, `Classical.choice` and
+`Quot.sound`. For C25⋊C5 there are 64 more, one for each `native_decide`.
 
 ## What is here
 
@@ -81,6 +109,7 @@ The build takes a few minutes on 4 cores once Mathlib is downloaded. Its output 
 |---|---|
 | [`lean/`](lean) | The Lean project: Lean 4.37.1, Mathlib v4.37.1 |
 | [`order-135/`](order-135) | The order 135 proof for a human reader, and the programs behind it |
+| [`order-125/`](order-125) | The C25⋊C5 proof for a human reader, and separate programs that check its search |
 | [`search/`](search) | The original computer searches for C5×C5×C5, and the generator of the certificates that Lean checks |
 | [`order-275/`](order-275) | Side work on a group of order 275. **Not a new result**, see below |
 
@@ -91,7 +120,8 @@ The build takes a few minutes on 4 cores once Mathlib is downloaded. Its output 
   They show that the graph has at most 375 symmetries. The theorems here do not change that bound.
 - Yawara Ishida, [arXiv:2606.29183](https://arxiv.org/abs/2606.29183): the graph has no symmetry of order 2. Ishida also
   keeps a [list of groups that are still possible](https://yawara.github.io/moore57/automorphisms.html). On 29 December
-  2026 it listed C5×C5×C5, `SmallGroup(125,5)`, as open, and on 30 December 2026 all five groups of order 135. It rules out the two groups of order 375 that contain
+  2026 it listed C5×C5×C5, `SmallGroup(125,5)`, as open, and on 30 December 2026 all five groups of order 135
+  and C25⋊C5, `SmallGroup(125,4)`. It rules out the two groups of order 375 that contain
   C5×C5×C5, `SmallGroup(375,6)` and `SmallGroup(375,7)`.
 - Josh Roberts, [quotient classification](https://github.com/jrobert1430-cyber/moore57-automorphism-quotient-classification),
   7 December 2026: the closest work found. It excludes C5×C5×C5 when there is also a symmetry of order 3 (order 375).

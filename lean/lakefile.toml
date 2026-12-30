@@ -1,5 +1,5 @@
 name = "FourRow"
-defaultTargets = ["FourRow", "Moore", "Moore135"]
+defaultTargets = ["FourRow", "Moore", "Moore135", "Moore125"]
 
 [[require]]
 name = "mathlib"
@@ -15,3 +15,11 @@ name = "Moore"
 
 [[lean_lib]]
 name = "Moore135"
+
+# The search program is compiled, so that `native_decide` runs it at full speed.
+[[lean_lib]]
+name = "Moore125Search"
+precompileModules = true
+
+[[lean_lib]]
+name = "Moore125"
