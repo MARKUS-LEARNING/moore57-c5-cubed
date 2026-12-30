@@ -1,8 +1,6 @@
 import FourRow.Counting
 import Moore.Trace
 /-! # Subgroups of `T`, orbits and divisibility -/
-set_option linter.all false
-set_option linter.deprecated false
 namespace Moore57
 open Finset
 

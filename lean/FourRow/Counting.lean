@@ -8,7 +8,6 @@ The 31 subgroups of order 5 of C5×C5×C5 ("lines") and its 31 subgroups of orde
 both indexed by `Fin 31`, through the 31 vectors `pt i` of `(ZMod 5)³`, one on each line through 0.
 Line `j` lies in plane `i` when `pt i ⬝ pt j = 0`.
 -/
-set_option linter.all false
 namespace Moore57
 open Finset
 
@@ -145,41 +144,6 @@ theorem planes_25 (A : Finset (Fin 31)) (h : ∀ j, deg A j = 0 ∨ deg A j = 1 
   rw [← add_sum_erase _ _ (mem_univ j), this] at hs
   have : 0 < deg A j := card_pos.2 ⟨i, by simp [hi, hinc]⟩
   omega
-
-/-- Case D: three mutually perpendicular ±1 vectors need a length divisible by 4. -/
-theorem three_signs (n : ℕ) (u v w : Fin n → ℤ) (hu : ∀ i, u i = 1 ∨ u i = -1)
-    (hv : ∀ i, v i = 1 ∨ v i = -1) (hw : ∀ i, w i = 1 ∨ w i = -1)
-    (huv : ∑ i, u i * v i = 0) (huw : ∑ i, u i * w i = 0) (hvw : ∑ i, v i * w i = 0) : (4 : ℤ) ∣ n := by
-  have h : ∀ i, (4:ℤ) ∣ 1 + u i * v i + u i * w i + v i * w i := by
-    intro i; rcases hu i with a | a <;> rcases hv i with b | b <;> rcases hw i with c | c <;> simp [a, b, c]
-  have := Finset.dvd_sum (s := univ) fun i _ => h i
-  rw [sum_add_distrib, sum_add_distrib, sum_add_distrib, huv, huw, hvw] at this
-  simpa using this
-
-theorem case_D (u v w : Fin 10 → ℤ) (hu : ∀ i, u i = 1 ∨ u i = -1)
-    (hv : ∀ i, v i = 1 ∨ v i = -1) (hw : ∀ i, w i = 1 ∨ w i = -1)
-    (huv : ∑ i, u i * v i = 0) (huw : ∑ i, u i * w i = 0) (hvw : ∑ i, v i * w i = 0) : False := by
-  have := three_signs 10 u v w hu hv hw huv huw hvw
-  omega
-
-/-- Case A: the congruence 10 + 75x is never a multiple of 25. -/
-theorem case_A (x y : ℕ) : 10 + 75 * x ≠ 25 * y := by omega
-
-/-- Case B: 30 orbits of 25 and 25 pentagons leave 19 full orbits, but 25 are needed. -/
-theorem case_B (full : ℕ) (hcount : 3250 = 30 * 25 + 25 * 5 + 125 * full) (hneed : 25 ≤ full) : False := by omega
-
-/-- Case C (and D): the number `h` of further Hoffman–Singleton lines is 4 modulo 5. -/
-theorem case_C_count (h full : ℕ) (hcount : 3250 = 50 + 50 * h + 125 * full) : h % 5 = 4 := by omega
-theorem case_C_count' (h full : ℕ) (hh : h ≤ 5) (hcount : 3250 = 50 + 50 * h + 125 * full) :
-    h = 4 ∧ full = 24 := by omega
-
-/-- Case E: `H` Hoffman–Singleton lines come in fives. -/
-theorem case_E_count (H full : ℕ) (hcount : 3250 = 50 * H + 125 * full) :
-    ∃ k, H = 5 * k ∧ full = 26 - 2 * k := ⟨H / 5, by omega, by omega⟩
-theorem case_E_k_le (k full : ℕ) (hk : k ≤ 6) (h : full = 26 - 2 * k) (h20 : 1 ≤ k → 20 ≤ full) : k ≤ 3 := by omega
-theorem case_E0 (full : ℕ) (h : full = 26) (hneed : 62 ≤ full) : False := by omega
-/-- k = 1: `p` of the 52 pairs have a full orbit, the rest need two of the 50 contributions. -/
-theorem case_E1 (p : ℕ) (hp : p ≤ 24) (h : 2 * (52 - p) ≤ 50) : False := by omega
 
 /-- some plane avoids a given line -/
 theorem avoids : ∀ j, ∃ i, ¬ inc i j := by decide +kernel

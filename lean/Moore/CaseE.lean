@@ -1,7 +1,5 @@
 import Moore.CaseD
 /-! # Case E: no plane fixes a point -/
-set_option linter.all false
-set_option linter.deprecated false
 namespace Moore57
 open Finset
 
@@ -124,8 +122,8 @@ theorem case_E' (h0 : ∀ i, (EP s i).card = 0) : False := by
   have mH : ∀ j, j ∈ H ↔ (EL s j).card = 50 := fun j => by simp [H]
   have hELH : ∀ j, (EL s j).card = if j ∈ H then 50 else 0 := by
     intro j; by_cases h : j ∈ H
-    · rw [if_pos h]; exact (mH j).1 h
-    · rw [if_neg h]; exact (hEL j).resolve_right fun e => h ((mH j).2 e)
+    · rw [ite_eq_left h]; exact (mH j).1 h
+    · rw [ite_eq_right h]; exact (hEL j).resolve_right fun e => h ((mH j).2 e)
   have htot := total S
   rw [sum_eq_zero fun i _ => h0 i, add_zero, sum_congr rfl fun j _ => hELH j, sum_ite_mem, univ_inter, sum_const, smul_eq_mul] at htot
   have hdiv := Fr_div S
@@ -156,7 +154,7 @@ theorem case_E' (h0 : ∀ i, (EP s i).card = 0) : False := by
       · exact sum_EL_500 S ((mH j).1 h)
       · refine sum_eq_zero fun x _ => ?_
         have := card_le_card (inter_subset_right : Mv adj s x ∩ EL s j ⊆ EL s j)
-        rw [hELH, if_neg h] at this; omega
+        rw [hELH, ite_eq_right h] at this; omega
     rw [sum_congr rfl fun j _ => this j, sum_ite_mem, univ_inter, sum_const, smul_eq_mul, mul_comm]
   have ha1 : ∀ j, ∃ g : ℕ, a1 adj s (pt j) = (if j ∈ H then 25 else 50) + 75 * g := by
     intro j
@@ -172,9 +170,9 @@ theorem case_E' (h0 : ∀ i, (EP s i).card = 0) : False := by
       simp only [g]; split_ifs with h
       · obtain ⟨j, c, hc, rfl⟩ := on_line h.1
         have h2 : j ∉ H := by
-          intro hj; have := h.2; rw [a0_smul S j c hc, hF, hELH, if_pos hj] at this; omega
+          intro hj; have := h.2; rw [a0_smul S j c hc, hF, hELH, ite_eq_left hj] at this; omega
         obtain ⟨g, hg⟩ := ha1 j
-        rw [if_neg h2, ← a1_smul S j c hc, hAL] at hg
+        rw [ite_eq_right h2, ← a1_smul S j c hc, hAL] at hg
         have := hA125 (c • pt j)
         omega
       · positivity

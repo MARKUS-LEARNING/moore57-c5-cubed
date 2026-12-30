@@ -1,8 +1,6 @@
 import Moore.Count
 import FourRow.Main
 /-! # From the graph to the four-row lemma; case C -/
-set_option linter.all false
-set_option linter.deprecated false
 namespace Moore57
 open Finset
 
@@ -235,7 +233,7 @@ theorem case_C' (hD : ∀ i, (EP s i).card ≠ 50) (h5 : (PP s).card = 5) : Fals
       intro j
       by_cases hj : j = j0
       · subst hj; simp [hEL0]
-      · have := hEL j hj; simp only [hj, if_false, zero_add]; split_ifs at * <;> omega
+      · have := hEL j hj; simp only [hj, ite_false, zero_add]; split_ifs at * <;> omega
     rw [sum_congr rfl fun j _ => this j, sum_add_distrib, ← mul_sum, ← card_filter]; simp [H]
   have htot := total S
   rw [sum_EP S hD, h5, hsum] at htot

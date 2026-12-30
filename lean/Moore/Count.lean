@@ -1,7 +1,5 @@
 import Moore.Fix
 /-! # Counting points by stabiliser; cases A and B -/
-set_option linter.all false
-set_option linter.deprecated false
 namespace Moore57
 open Finset
 
@@ -76,17 +74,17 @@ theorem partition (B : Finset V) : B.card = (B ∩ Fr s).card + ∑ j, (B ∩ EL
       + ∑ i, (if St s v = plane i then 1 else 0) := by
     intro v
     rcases sub_class (sub_St S.act v) with e | ⟨j, e⟩ | ⟨i, e⟩ | e
-    · simp only [e, if_true]
+    · simp only [e, ite_true]
       simp [(line_ne_zero _).symm, (plane_ne_zero _).symm]
-    · simp only [e, line_ne_zero, line_ne_plane, if_false, sum_const_zero, zero_add, add_zero]
+    · simp only [e, line_ne_zero, line_ne_plane, ite_false, sum_const_zero, zero_add, add_zero]
       rw [sum_eq_single j]
       · simp
-      · intro j' _ h; rw [if_neg]; intro h'; exact h (line_inj' h').symm
+      · intro j' _ h; rw [ite_eq_right]; intro h'; exact h (line_inj' h').symm
       · simp
-    · simp only [e, plane_ne_zero, (line_ne_plane _ _).symm, if_false, sum_const_zero, zero_add]
+    · simp only [e, plane_ne_zero, (line_ne_plane _ _).symm, ite_false, sum_const_zero, zero_add]
       rw [sum_eq_single i]
       · simp
-      · intro j' _ h; rw [if_neg]; intro h'; exact h (plane_inj h').symm
+      · intro j' _ h; rw [ite_eq_right]; intro h'; exact h (plane_inj h').symm
       · simp
     · exact absurd e (no_fixed S v)
   rw [card_eq_sum_ones, sum_congr rfl fun v _ => e v, sum_add_distrib, sum_add_distrib, sum_comm, sum_comm (t := univ)]
@@ -266,7 +264,7 @@ theorem case_A' (hD : ∀ i, (EP s i).card ≠ 50) (h1 : (PP s).card = 1) : Fals
   obtain ⟨i, hi⟩ := card_eq_one.1 h1
   obtain ⟨j, hj⟩ := card_pos.1 (show 0 < (univ.filter fun j => inc i j).card by rw [six]; norm_num)
   have hj : inc i j := by simpa using hj
-  have hdeg : deg (PP s) j = 1 := by rw [hi, deg, filter_singleton, if_pos hj, card_singleton]
+  have hdeg : deg (PP s) j = 1 := by rw [hi, deg, filter_singleton, ite_eq_left hj, card_singleton]
   have hF : (Fx s (line j)).card = 5 := by
     rcases line_types S hD j with h | h | h
     · omega

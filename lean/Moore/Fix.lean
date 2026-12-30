@@ -1,7 +1,5 @@
 import Moore.Grp
 /-! # What a subgroup can fix -/
-set_option linter.all false
-set_option linter.deprecated false
 namespace Moore57
 open Finset
 
@@ -67,12 +65,12 @@ theorem walk {k} (h : IsMoore adj k) {F : Finset V} (hF : Closed adj F) {u : V} 
     rw [sum_comm]
     refine sum_congr rfl fun a _ => ?_
     by_cases h1 : adj u a
-    · simp only [h1, if_true, true_and]
+    · simp only [h1, ite_true, true_and]
       simp [ite_mul]
     · simp [h1]
   rw [e1, sum_congr rfl fun b hb => by rw [common_card h hF hu hb]]
   simp only [sub_mul, add_mul, one_mul, ite_mul, zero_mul, sum_sub_distrib, sum_add_distrib]
-  rw [sum_ite_eq' F u, if_pos hu, ← sum_filter]
+  rw [sum_ite_eq' F u, ite_eq_left hu, ← sum_filter]
 
 theorem closed_size (h : IsMoore adj 57) (hV : Fintype.card V = 3250) {F : Finset V} (hF : Closed adj F)
     (hne : F.Nonempty) (hd : ∀ u ∈ F, dg adj F u % 5 = 2) (hprop : F ≠ univ) :

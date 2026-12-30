@@ -62,8 +62,9 @@ fact 4 they cannot use the same full orbit.
 
 ### Case C
 
-The five planes share a line R₀. Counting points modulo 125 forces exactly 4 more Hoffman–Singleton lines, all in the
-sixth plane K through R₀, each with two orbits of 25.
+The five planes share a line R₀. Every other Hoffman–Singleton line has two orbits of 25 and lies in none of the five
+planes, so it lies in the sixth plane K through R₀. Counting points modulo 125, the number of these lines is 4 modulo 5.
+K holds only 5 lines other than R₀, so the number is exactly 4.
 
 Take two of them, R and R′. A point of one orbit of X(R) and the 25 points of an orbit of X(R′) are unjoined, so each
 pair has one common neighbour, and it lies in a full orbit. Each full orbit joined to both supplies 5 of these. So every
@@ -104,12 +105,19 @@ All cases fail, which proves the claim.
   extends to a fourth.
 - **Search 2** generated the same 416,400 rows in a different way, then tested all 27,890,576,000 sign-compatible pairs
   with no symmetry reduction. None is compatible.
-- **Fact 5** was checked on an explicit copy of the Hoffman–Singleton graph.
+- **Fact 5** was checked on an explicit copy of the Hoffman–Singleton graph, which is enough because that graph is unique
+  (Hoffman and Singleton, 1960). Lean does not use this check, see below.
 - **Lean** does not trust either search. It checks certificates for the four-row lemma in its own kernel.
 
 ## How the Lean proof differs
 
 - Facts 1 and 2 are proved from scratch rather than taken from the literature.
+- Lean never says that a 50-point fixed graph *is* the Hoffman–Singleton graph. It proves that the graph has 50 points and
+  degree 7 and is itself a Moore graph, and that is all it needs.
+- Fact 5 is replaced by counting. For a line R whose graph X(R) has two orbits of 25, a trace argument shows that the
+  numbers of points of X(R) moved to a neighbour, added over all 125 elements of P, make 500. This is the same total as
+  20 elements moving 25 points each. The orbit sizes come from counting points by stabiliser.
+- In case C it uses only that there are at least 4 further lines in the plane K.
 - In case D it counts points with equal signs instead of using vectors of length 10.
 
 What a person still has to check is that the Lean statement says what it should, and that nobody proved it earlier.

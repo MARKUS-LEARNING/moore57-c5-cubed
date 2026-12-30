@@ -1,7 +1,5 @@
 import FourRow.Sound3
 /-! # Any three rows can be brought to the normal form used by the search -/
-set_option linter.all false
-set_option linter.deprecated false
 namespace FourRow
 open Finset
 
@@ -89,41 +87,41 @@ theorem reduce (a b c d : Row) (hab : Good a b) (hac : Good a c) (hbc : Good b c
       unfold idx; congr 1
       simp only [act, hp.1, hp.2.1, ta, tb, β0, Prod.mk.injEq]
       refine ⟨rfl, rfl, ?_⟩
-      simp only [Bool.false_eq_true, if_false]; ring
+      simp only [Bool.false_eq_true, ite_false]; ring
     rw [this, num0]
   have ip' : idx (fun i => act m false ta (a i)) (fun i => act m false tb (b i)) p' = 1 := by
     have : idx (fun i => act m false ta (a i)) (fun i => act m false tb (b i)) p' = num (false, false, 1) := by
       unfold idx; congr 1
       simp only [act, hp'.1, hp'.2.1, ta, tb, β0, Prod.mk.injEq]
       refine ⟨rfl, rfl, ?_⟩
-      simp only [Bool.false_eq_true, if_false]; rw [← hm]; ring
+      simp only [Bool.false_eq_true, ite_false]; rw [← hm]; ring
     rw [this, num1]
   have iq : idx (fun i => act m false ta (a i)) (fun i => act m false tb (b i)) q = 5 := by
     have : idx (fun i => act m false ta (a i)) (fun i => act m false tb (b i)) q = num (false, true, 0) := by
       unfold idx; congr 1
       simp only [act, hq.1, hq.2.1, ta, tb, β0, Prod.mk.injEq]
       refine ⟨rfl, rfl, ?_⟩
-      simp only [Bool.false_eq_true, if_false, if_true]; ring
+      simp only [Bool.false_eq_true, ite_false, ite_true]; ring
     rw [this, num5]
   have iw : idx (fun i => act m false ta (a i)) (fun i => act m false tb (b i)) w = 10 := by
     have : idx (fun i => act m false ta (a i)) (fun i => act m false tb (b i)) w = num (true, false, 0) := by
       unfold idx; congr 1
       simp only [act, hw.1, hw.2.1, ta, tb, β0, Prod.mk.injEq]
       refine ⟨rfl, rfl, ?_⟩
-      simp only [Bool.false_eq_true, if_false, if_true]; ring
+      simp only [Bool.false_eq_true, ite_false, ite_true]; ring
     rw [this, num10]
   have g0 : g 0 = (false, 0) := by
     rw [← ip, k6]
     simp only [act, hp.1, hp.2.2, ta, tc, Prod.mk.injEq]
     refine ⟨rfl, ?_⟩
-    simp only [Bool.false_eq_true, if_false]; ring
+    simp only [Bool.false_eq_true, ite_false]; ring
   have g1' : (g 1).1 = false := by
     rw [← ip', k6]; simp only [act, hp'.2.2]; rfl
   have g5 : g 5 = (true, 0) := by
     rw [← iq, k6]
     simp only [act, hq.1, hq.2.2, ta, tc, Prod.mk.injEq]
     refine ⟨rfl, ?_⟩
-    simp only [Bool.false_eq_true, if_false, if_true]; ring
+    simp only [Bool.false_eq_true, ite_false, ite_true]; ring
   have g10 : (g 10).1 = true := by
     rw [← iw, k6]; simp only [act, hw.2.2]; rfl
   refine ⟨g, k4 (hac.act hm0 _ _ _ _), k5 (hbc.act hm0 _ _ _ _), ⟨b', k1, k2, k3⟩, ?_⟩
