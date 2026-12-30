@@ -1,0 +1,4 @@
+case1.txt part 2/4: candidates 21172, starts 53, tasks 8134, next 8134: NONE, COMPLETE, deepest 13, nodes 4:2033 5:131788 6:3353725 7:28698195 8:54115731 9:663107 10:39 11:1 12:1 13:1
+case1.txt part 3/4: candidates 21172, starts 53, tasks 8134, next 8135: NONE, COMPLETE, deepest 13, nodes 4:2033 5:131769 6:3352541 7:28692326 8:54103253 9:659416 10:24 11:1 12:1 13:1
+case1.txt part 0/4: candidates 21172, starts 53, tasks 8134, next 8136: NONE, COMPLETE, deepest 20, nodes 4:2034 5:131527 6:3345200 7:28611452 8:53918350 9:672339 10:158 11:29 12:17 13:23 14:11 15:7 16:7 17:37 18:26 19:13 20:1
+case1.txt part 1/4: candidates 21172, starts 53, tasks 8134, next 8137: NONE, COMPLETE, deepest 10, nodes 4:2034 5:131915 6:3353516 7:28675895 8:53993120 9:663446 10:9

@@ -1,0 +1,20 @@
+PSL(3, 4)
+  p=3 mult 3 signs [ 1, 1 ]
+  p=7 mult 2 signs [ 1, 1 ]
+PSL(3, 4).2_3
+  p=3 mult 2 signs [ 1, 1 ]
+  p=3 mult 1 signs [ -1, 1 ]
+  p=7 mult 2 signs [ 1, 1 ]
+PSL(3, 4).2_1
+  p=3 mult 1 signs [ -1, 1 ]
+  p=3 mult 2 signs [ 1, 1 ]
+  p=7 mult 2 signs [ 1, 1 ]
+PSL(3, 4).2_2
+  p=3 mult 1 signs [ 1, 1 ]
+  p=3 mult 2 signs [ -1, -1 ]
+  p=7 mult 2 signs [ 1, 1 ]
+PSL(3, 4).2^2
+  p=3 mult 1 signs [ 1, 1 ]
+  p=3 mult 1 signs [ -1, -1 ]
+  p=3 mult 1 signs [ 1, -1 ]
+  p=7 mult 2 signs [ 1, 1 ]

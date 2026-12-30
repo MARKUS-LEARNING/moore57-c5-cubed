@@ -1,0 +1,3 @@
+LoadPackage("primgrp");G:=PrimitiveGroup(56,7);f:=OutputTextFile("fix7.txt",false);SetPrintFormattingStatus(f,false);
+for c in ConjugacyClasses(G) do r:=Representative(c);if NrMovedPoints(r)=56 then AppendTo(f,Order(r)," ",Size(c)," 0 ");for x in ListPerm(r,56) do AppendTo(f,x-1," ");od;AppendTo(f,"\n");Print(Order(r)," ",Size(c),"\n");fi;od;CloseStream(f);
+for i in [6,7] do f:=OutputTextFile(Concatenation("g",String(i),".txt"),false);SetPrintFormattingStatus(f,false);for g in SmallGeneratingSet(PrimitiveGroup(56,i)) do for x in ListPerm(g,56) do AppendTo(f,x," ");od;od;CloseStream(f);od;QUIT;

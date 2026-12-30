@@ -1,5 +1,5 @@
 name = "FourRow"
-defaultTargets = ["FourRow", "Moore", "Moore135", "Moore125"]
+defaultTargets = ["FourRow", "Moore", "Moore135", "Moore125", "Holonomy"]
 
 [[require]]
 name = "mathlib"
@@ -23,3 +23,7 @@ precompileModules = true
 
 [[lean_lib]]
 name = "Moore125"
+
+[[lean_lib]]
+name = "Holonomy"
+globs = ["Holonomy.+"]

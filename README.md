@@ -1,6 +1,6 @@
-# Symmetries that a degree 57 Moore graph cannot have
+# Conditions on a degree 57 Moore graph
 
-Computer-checked proofs, in Lean 4, about a Moore graph of degree 57 and diameter 2. Two results exclude groups of symmetries:
+Computer-checked results, mostly proofs in Lean 4, about a Moore graph of degree 57 and diameter 2. Two results exclude groups of symmetries:
 
 1. It has no group of symmetries isomorphic to **C5×C5×C5** (order 125).
 2. It has no **commutative group of order 135**. That covers C135, C45×C3 and C15×C3×C3. The two non-commutative groups of
@@ -11,16 +11,24 @@ A third result narrows a case without closing it, and its proof also trusts Lean
 3. If the group **C25⋊C5** (order 125) acts on the graph, no element except the identity fixes a point. The group itself is
    **not** excluded.
 
+A fourth result assumes no symmetry at all, and **only part of it is proved in Lean**:
+
+4. Around any point, the matchings between the 57 branches generate a group of permutations of 56 points. That group is
+   **A56 or S56**: all even permutations, or all permutations.
+   - Lean proves, with nothing assumed, that the group is primitive.
+   - Lean narrows it to A56, S56 and two groups built from PSL(3,4), *assuming the published list of primitive groups of degree 56*.
+   - A computer search, *not in Lean*, removes those two groups.
+
 **This does not settle whether the graph exists.** That question, open since Hoffman and Singleton (1960), stays open.
 
 ## Status
 
 | Question | Answer |
 |---|---|
-| Are the proofs checked? | Yes. Lean accepts all three, with no `sorry`. |
-| What do they trust? | Results 1 and 2: only Lean's three standard axioms, no `native_decide`. Result 3 also trusts Lean's compiler, because it uses `native_decide` to run one computer search (see [order-125](order-125/README.md#what-it-relies-on)). |
-| Do they assume results from papers? | No. What is not in Mathlib is proved here. |
-| Are they new? | They appear to be. Searches of arXiv, Zenodo and GitHub on 29 December 2026 (C5×C5×C5) and 30 December 2026 (order 135) found no earlier exclusion of these groups. For C25⋊C5, no earlier statement of result 3 was found on 30 December 2026, but parts of its proof are not new (see [order-125](order-125/README.md#earlier-work)). The searches could have missed one, and one repository could not be read (see [Related work](#related-work)). |
+| Are the proofs checked? | Results 1 to 3: yes, Lean accepts all three, with no `sorry`. Result 4: only in part. Its last step is a computer search, run by two programs that agree (see [no-symmetry](no-symmetry/README.md#what-each-part-rests-on)). |
+| What do they trust? | Results 1 and 2: only Lean's three standard axioms, no `native_decide`. Result 3 also trusts Lean's compiler, because it uses `native_decide` to run one computer search (see [order-125](order-125/README.md#what-it-relies-on)). Result 4: the Lean part uses only the three standard axioms; the last step trusts the search programs and a short hand argument. |
+| Do they assume results from papers? | Results 1 to 3: no. What is not in Mathlib is proved here. Result 4: yes, one, the published list of primitive groups of degree 56. Its first part, that the group is primitive, assumes nothing. |
+| Are they new? | They appear to be. Searches of arXiv, Zenodo and GitHub on 29 December 2026 (C5×C5×C5) and 30 December 2026 (order 135) found no earlier exclusion of these groups. For C25⋊C5, no earlier statement of result 3 was found on 30 December 2026, but parts of its proof are not new (see [order-125](order-125/README.md#earlier-work)). For result 4, no earlier statement in full was found on 30 December 2026, but Hughes had already proved part of "primitive" (see [no-symmetry](no-symmetry/README.md#earlier-work)). The searches could have missed one, and one repository could not be read (see [Related work](#related-work)). |
 | Has an expert reviewed them? | No. Neither the statements nor the claims of novelty have been reviewed. |
 | How were they made? | With heavy use of AI (artificial intelligence): Claude, made by Anthropic, did the searches, the proofs and the Lean code. |
 
@@ -34,7 +42,7 @@ Hoffman and Singleton showed that a Moore graph of diameter 2 must have degree 2
 the pentagon, the Petersen graph and the Hoffman–Singleton graph. Nobody knows about 57.
 
 One way in is to ask which symmetries such a graph could have. This repository rules out four
-candidate groups, and narrows a fifth.
+candidate groups, and narrows a fifth. The fourth result goes another way: it does not assume any symmetry.
 
 ## The theorems
 
@@ -87,6 +95,25 @@ that group except the identity moves every point.
 This is a narrowing result: whether C25⋊C5 can act in that way stays open. [order-125/README.md](order-125/README.md) gives the
 argument and says exactly what the proof trusts.
 
+### No symmetry assumed: the matchings generate A56 or S56
+
+From [`lean/Holonomy/Main.lean`](lean/Holonomy/Main.lean):
+
+```lean
+theorem loopGroup_primitive (h : IsMoore57 G) (b : Branches G v0 a l) (hp : IsMatching G l p) :
+    IsPreprimitive (loopGroup p) (Fin 56)
+
+theorem loopGroup_groups (list : PrimitiveGroupsOfDegree56) (h : IsMoore57 G) (b : Branches G v0 a l) (hp : IsMatching G l p) :
+    alternatingGroup (Fin 56) ≤ loopGroup p ∨ SameUpToNames (loopGroup p) (small 3) ∨ SameUpToNames (loopGroup p) (small 4)
+```
+
+In words: label the 57 branches around a point `v0` and the matchings `p` between them. The first theorem says that the group they
+generate preserves no way of cutting the 56 points into equal blocks. The second assumes the published list of primitive groups, and says that the group contains
+all even permutations or is PSL(3,4).2_2 or PSL(3,4).2^2. The search that removes those last two is not in Lean.
+
+This is a condition the graph must meet, not a contradiction. [no-symmetry/README.md](no-symmetry/README.md) gives the argument, the search, and what
+each part rests on.
+
 ## Check it yourself
 
 You need [elan](https://github.com/leanprover/elan), the Lean version manager.
@@ -98,9 +125,9 @@ lake build
 ```
 
 The build takes about 20 minutes on 4 cores once Mathlib is downloaded. Most of that is the search for C25⋊C5. To check only the
-first two results, which takes a few minutes, run `lake build Moore Moore135` instead.
+first two results, which takes a few minutes, run `lake build Moore Moore135` instead. For the Lean part of the fourth, run `lake build Holonomy` (about 2 minutes).
 
-The output lists the axioms each final theorem uses. For the first two results they are `propext`, `Classical.choice` and
+The output lists the axioms each final theorem uses. For the first two results and the Lean part of the fourth they are `propext`, `Classical.choice` and
 `Quot.sound`. For C25⋊C5 there are 64 more, one for each `native_decide`.
 
 ## What is here
@@ -110,6 +137,7 @@ The output lists the axioms each final theorem uses. For the first two results t
 | [`lean/`](lean) | The Lean project: Lean 4.37.1, Mathlib v4.37.1 |
 | [`order-135/`](order-135) | The order 135 proof for a human reader, and the programs behind it |
 | [`order-125/`](order-125) | The C25⋊C5 proof for a human reader, and separate programs that check its search |
+| [`no-symmetry/`](no-symmetry) | The result that assumes no symmetry: the argument, the two search programs and their logs |
 | [`search/`](search) | The original computer searches for C5×C5×C5, and the generator of the certificates that Lean checks |
 | [`order-275/`](order-275) | Side work on a group of order 275. **Not a new result**, see below |
 
@@ -131,12 +159,15 @@ The output lists the axioms each final theorem uses. For the first two results t
   57](https://github.com/mathdiscoveries/moore-graph-57), December 2026, with a Lean proof. It shows that a symmetry of
   order 5 fixes 0, 5 or 50 points, which `lean/Moore/Fix.lean` also proves, and that no symmetry of order 3 commutes with
   a group of order 25. No statement about C5×C5×C5 or other groups of order 125 was found in it. It was searched, not read
-  in full.
+  in full. It also proves part of result 4: see [no-symmetry](no-symmetry/README.md#earlier-work).
 - Tomás Correia, Zenodo, 5 December 2026: [24866417](https://doi.org/10.5281/zenodo.24866417) and
   [24867715](https://doi.org/10.5281/zenodo.24867715). The first, and the source notes of the second, exclude two of the
   three cases for the order 275 group.
   The work in `order-275/` reached the same two exclusions separately and later, so the credit is Correia's.
   The third case is not settled here.
+- P. Müller and G. P. Nagy, [arXiv:1005.1598](https://arxiv.org/abs/1005.1598): sets of permutations of which exactly one takes x to y. One step of result 4 is
+  an argument of their kind.
+- D. H. Smith and R. Montemanni, 2026: the matchings cannot come from a group of derangements. See [no-symmetry](no-symmetry/README.md#earlier-work).
 - V3R1T4S [pull request 770](https://github.com/elder-plinius/V3R1T4S/pull/770), a submission dated 26 October 2026 and
   since closed. It claims to exclude C11×C5×C5 (order 275) and C7×C5×C5 (order 175), and gives restrictions on C55, C65
   and C35. C11×C5×C5 is not the order 275 group studied in `order-275/`, which is not commutative. Only part of the

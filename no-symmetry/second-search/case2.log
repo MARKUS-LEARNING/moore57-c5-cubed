@@ -1,0 +1,4 @@
+case2.txt part 3/4: candidates 17604, starts 33, tasks 3571, next 3571: NONE, COMPLETE, deepest 9, nodes 4:892 5:35784 6:466970 7:1385431 8:109757 9:6
+case2.txt part 1/4: candidates 17604, starts 33, tasks 3571, next 3573: NONE, COMPLETE, deepest 9, nodes 4:893 5:35882 6:469544 7:1399086 8:112369 9:8
+case2.txt part 0/4: candidates 17604, starts 33, tasks 3571, next 3572: NONE, COMPLETE, deepest 9, nodes 4:893 5:35605 6:464776 7:1380321 8:109473 9:6
+case2.txt part 2/4: candidates 17604, starts 33, tasks 3571, next 3574: NONE, COMPLETE, deepest 9, nodes 4:893 5:35836 6:467491 7:1388299 8:110140 9:6

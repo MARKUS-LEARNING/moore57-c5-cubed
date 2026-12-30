@@ -1,0 +1,15 @@
+degree 6: 4
+1 PSL(2,5) |G|=60 suborbits [ 1, 5 ] constituents [ 1, 5 ]
+2 PGL(2,5) |G|=120 suborbits [ 1, 5 ] constituents [ 1, 5 ]
+3 A(6) |G|=360 suborbits [ 1, 5 ] constituents [ 1, 5 ]
+4 S(6) |G|=720 suborbits [ 1, 5 ] constituents [ 1, 5 ]
+degree 56: 9
+1 PSL(3, 4) |G|=20160 suborbits [ 1, 10, 45 ] constituents [ 1, 20, 35 ]
+2 PSL(3, 4).2_3 |G|=40320 suborbits [ 1, 10, 45 ] constituents [ 1, 20, 35 ]
+3 PSL(3, 4).2_1 |G|=40320 suborbits [ 1, 10, 45 ] constituents [ 1, 20, 35 ]
+4 PSL(3, 4).2_2 |G|=40320 suborbits [ 1, 10, 45 ] constituents [ 1, 20, 35 ]
+5 PSL(3, 4).2^2 |G|=80640 suborbits [ 1, 10, 45 ] constituents [ 1, 20, 35 ]
+6 Alt(8) |G|=20160 suborbits [ 1, 10, 15, 30 ] constituents [ 1, 7, 20, 28 ]
+7 Sym(8) |G|=40320 suborbits [ 1, 10, 15, 30 ] constituents [ 1, 7, 20, 28 ]
+8 A(56)  2-transitive: 1+55
+9 S(56)  2-transitive: 1+55

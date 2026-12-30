@@ -1,0 +1,7 @@
+order of the automorphism group: 80640
+commutator subgroup: 20160
+PSL(3,4) order 20160 outer involution fixed points [] | (prime, trivial factors, other pieces): [(3, 3, [15, 19, 19]), (7, 2, [19, 35])]
+PSL(3,4).2 #0 order 40320 outer involution fixed points [0] | (prime, trivial factors, other pieces): [(3, 1, [15, 19, 19]), (7, 2, [19, 35])]
+PSL(3,4).2 #1 order 40320 outer involution fixed points [6] | (prime, trivial factors, other pieces): [(3, 2, [15, 19, 19]), (7, 2, [19, 35])]
+PSL(3,4).2 #2 order 40320 outer involution fixed points [14] | (prime, trivial factors, other pieces): [(3, 2, [15, 19, 19]), (7, 2, [19, 35])]
+PSL(3,4).2^2 order 80640 outer involution fixed points [0, 6, 14] | (prime, trivial factors, other pieces): [(3, 1, [15, 19, 19]), (7, 2, [19, 35])]

@@ -1,0 +1,13 @@
+degree 7: (order, primitive) of generated group over all 50 base points: {(720, True)}
+spectrum on 7x6 points {np.int64(-3): np.int64(14), np.int64(-1): np.int64(6), np.int64(2): np.int64(21), np.int64(6): np.int64(1)}
+ t=2 branches: numbers of components seen [6]
+ t=3 branches: numbers of components seen [3]
+ t=4 branches: numbers of components seen [1]
+ t=5 branches: numbers of components seen [1]
+ t=6 branches: numbers of components seen [1]
+ t=7 branches: numbers of components seen [1]
+Latin parity rule n=4: True
+Latin parity rule n=5: True
+Latin parity rule n=6: True
+Latin parity rule n=7: True
+Latin parity rule n=8: True
