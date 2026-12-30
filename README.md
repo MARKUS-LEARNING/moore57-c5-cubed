@@ -70,10 +70,17 @@ The build takes a few minutes on 4 cores once Mathlib is downloaded. Its output 
   They show that the graph has at most 375 symmetries. The theorem here does not change that bound.
 - Yawara Ishida, [arXiv:2606.29183](https://arxiv.org/abs/2606.29183): the graph has no symmetry of order 2. Ishida also
   keeps a [list of groups that are still possible](https://yawara.github.io/moore57/automorphisms.html). On 29 December
-  2026 it listed C5×C5×C5, `SmallGroup(125,5)`, as open.
+  2026 it listed C5×C5×C5, `SmallGroup(125,5)`, as open. It rules out the two groups of order 375 that contain
+  C5×C5×C5, `SmallGroup(375,6)` and `SmallGroup(375,7)`.
 - Josh Roberts, [quotient classification](https://github.com/jrobert1430-cyber/moore57-automorphism-quotient-classification),
   7 December 2026: the closest work found. It excludes C5×C5×C5 when there is also a symmetry of order 3 (order 375).
+  Acting alone, C125 and C25×C5 are also excluded there, but not C5×C5×C5.
   It also has the 1,582 order-375 orbit matrices that `order-275/orb.cpp` and `order-275/filt.py` lead to.
+- Tyler B. Hughes, [Structural, Spectral, Imprimitivity, and Automorphism Obstructions for a Moore Graph of Degree
+  57](https://github.com/mathdiscoveries/moore-graph-57), December 2026, with a Lean proof. It shows that a symmetry of
+  order 5 fixes 0, 5 or 50 points, which `lean/Moore/Fix.lean` also proves, and that no symmetry of order 3 commutes with
+  a group of order 25. No statement about C5×C5×C5 or other groups of order 125 was found in it. It was searched, not read
+  in full.
 - Tomás Correia, Zenodo, 5 December 2026: [24866417](https://doi.org/10.5281/zenodo.24866417) and
   [24867715](https://doi.org/10.5281/zenodo.24867715). The first, and the source notes of the second, exclude two of the
   three cases for the order 275 group.
