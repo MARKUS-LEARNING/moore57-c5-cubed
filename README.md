@@ -1,7 +1,10 @@
-# C5×C5×C5 cannot act on a degree 57 Moore graph
+# Symmetries that a degree 57 Moore graph cannot have
 
-A computer-checked proof, in Lean 4, that a Moore graph of degree 57 and diameter 2 has no group of symmetries
-isomorphic to C5×C5×C5 (order 125).
+Computer-checked proofs, in Lean 4, of two results about a Moore graph of degree 57 and diameter 2:
+
+1. It has no group of symmetries isomorphic to **C5×C5×C5** (order 125).
+2. It has no **commutative group of order 135**. That covers C135, C45×C3 and C15×C3×C3. The two non-commutative groups of
+   order 135 are still open.
 
 **This does not settle whether the graph exists.** That question, open since Hoffman and Singleton (1960), stays open.
 
@@ -9,11 +12,11 @@ isomorphic to C5×C5×C5 (order 125).
 
 | Question | Answer |
 |---|---|
-| Is the proof checked? | Yes. Lean accepts it with only its three standard axioms, no `sorry` and no `native_decide`. |
-| Does it assume results from papers? | No. What is not in Mathlib is proved here. |
-| Is it new? | It appears to be. Searches of arXiv, Zenodo and GitHub on 29 December 2026 found no earlier exclusion of this group. They could have missed one, and one repository could not be read (see [Related work](#related-work)). |
-| Has an expert reviewed it? | No. Neither the statement nor the claim of novelty has been reviewed. |
-| How was it made? | With heavy use of AI (artificial intelligence): Claude, made by Anthropic, did the searches, the proof and the Lean code. |
+| Are the proofs checked? | Yes. Lean accepts both with only its three standard axioms, no `sorry` and no `native_decide`. |
+| Do they assume results from papers? | No. What is not in Mathlib is proved here. |
+| Are they new? | They appear to be. Searches of arXiv, Zenodo and GitHub on 29 December 2026 (C5×C5×C5) and 30 December 2026 (order 135) found no earlier exclusion of these groups. The searches could have missed one, and one repository could not be read (see [Related work](#related-work)). |
+| Has an expert reviewed them? | No. Neither the statements nor the claims of novelty have been reviewed. |
+| How were they made? | With heavy use of AI (artificial intelligence): Claude, made by Anthropic, did the searches, the proofs and the Lean code. |
 
 ## The problem
 
@@ -24,9 +27,11 @@ two points that are not joined have a common neighbour. Counting out from one po
 Hoffman and Singleton showed that a Moore graph of diameter 2 must have degree 2, 3, 7 or 57. The first three exist:
 the pentagon, the Petersen graph and the Hoffman–Singleton graph. Nobody knows about 57.
 
-One way in is to ask which symmetries such a graph could have. This repository rules out one candidate group.
+One way in is to ask which symmetries such a graph could have. This repository rules out four candidate groups.
 
-## The theorem
+## The theorems
+
+### C5×C5×C5
 
 From [`lean/Moore/Main.lean`](lean/Moore/Main.lean), using only Mathlib's own definitions:
 
@@ -41,6 +46,21 @@ In words: if `G` has 3250 points, every point has 57 neighbours, and unjoined po
 then no subgroup of the symmetries of `G` is isomorphic to C5×C5×C5.
 
 [PROOF.md](PROOF.md) gives the argument for a human reader.
+
+### Commutative groups of order 135
+
+From [`lean/Moore135/Main.lean`](lean/Moore135/Main.lean):
+
+```lean
+theorem Moore57.no_comm_135_subgroup {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hcard : Fintype.card V = 3250) (hreg : G.IsRegularOfDegree 57)
+    (hdiam : ∀ u v, u ≠ v → ¬ G.Adj u v → ∃ c, G.Adj u c ∧ G.Adj v c) (H : Subgroup (G ≃g G))
+    (hH : Nat.card H = 135) (hc : ∀ a ∈ H, ∀ b ∈ H, a * b = b * a) : False
+```
+
+In words: for the same kind of graph `G`, no subgroup of its symmetries has 135 elements that all commute with each other.
+
+[order-135/README.md](order-135/README.md) gives the argument, which is short, and says what is still open at this order.
 
 ## Check it yourself
 
@@ -60,17 +80,18 @@ The build takes a few minutes on 4 cores once Mathlib is downloaded. Its output 
 | Folder | Content |
 |---|---|
 | [`lean/`](lean) | The Lean project: Lean 4.37.1, Mathlib v4.37.1 |
-| [`search/`](search) | The original computer searches, and the generator of the certificates that Lean checks |
+| [`order-135/`](order-135) | The order 135 proof for a human reader, and the programs behind it |
+| [`search/`](search) | The original computer searches for C5×C5×C5, and the generator of the certificates that Lean checks |
 | [`order-275/`](order-275) | Side work on a group of order 275. **Not a new result**, see below |
 
 ## Related work
 
 - A. J. Hoffman and R. R. Singleton, *On Moore graphs with diameters 2 and 3*, IBM Journal of Research and Development, 1960.
 - M. Mačaj and J. Širáň, *Search for properties of the missing Moore graph*, Linear Algebra and its Applications, 2010.
-  They show that the graph has at most 375 symmetries. The theorem here does not change that bound.
+  They show that the graph has at most 375 symmetries. The theorems here do not change that bound.
 - Yawara Ishida, [arXiv:2606.29183](https://arxiv.org/abs/2606.29183): the graph has no symmetry of order 2. Ishida also
   keeps a [list of groups that are still possible](https://yawara.github.io/moore57/automorphisms.html). On 29 December
-  2026 it listed C5×C5×C5, `SmallGroup(125,5)`, as open. It rules out the two groups of order 375 that contain
+  2026 it listed C5×C5×C5, `SmallGroup(125,5)`, as open, and on 30 December 2026 all five groups of order 135. It rules out the two groups of order 375 that contain
   C5×C5×C5, `SmallGroup(375,6)` and `SmallGroup(375,7)`.
 - Josh Roberts, [quotient classification](https://github.com/jrobert1430-cyber/moore57-automorphism-quotient-classification),
   7 December 2026: the closest work found. It excludes C5×C5×C5 when there is also a symmetry of order 3 (order 375).

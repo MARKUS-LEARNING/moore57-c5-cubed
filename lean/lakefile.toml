@@ -1,5 +1,5 @@
 name = "FourRow"
-defaultTargets = ["FourRow", "Moore"]
+defaultTargets = ["FourRow", "Moore", "Moore135"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,6 @@ moreLeanArgs = ["--tstack=1000000"]
 
 [[lean_lib]]
 name = "Moore"
+
+[[lean_lib]]
+name = "Moore135"

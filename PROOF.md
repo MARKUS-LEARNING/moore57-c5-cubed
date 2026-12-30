@@ -1,4 +1,4 @@
-# The proof, for a human reader
+# The C5×C5×C5 proof, for a human reader
 
 **Claim.** If a Moore graph Γ of degree 57 and diameter 2 exists, the group P = C5×C5×C5 (order 125) is not a group of
 symmetries of Γ.
