@@ -28,14 +28,15 @@ No symmetry assumed (Holonomy/Main.lean). A condition on the graph, not a contra
 
 ## Separate local computation for order 135
 
-Run `lean Moore135/OrbitDegree.lean` separately with the pinned toolchain.
-This module imports only Std and is outside the default root imports.
-`Moore57.OrbitDegree.orbit_degree` bounds the number of neighbours of the
-base vertex in a labelled regular orbit by six. Read `Orbit` for the action
-and girth hypotheses. The two multiplication tables are explicit. Each
-requires one `native_decide` computation, so this result trusts the compiler.
-The proof of `no_comm_135_subgroup` has no dependency on this computation.
-See [the counting argument](../order-135/README.md) for the application.
+Run `sh ../order-135/check-local.sh` here with the pinned toolchain.
+The standalone modules FixedCycles, OrbitDegree and Reduction import only
+Std and each other. They are outside the default root imports.
+In namespace `Moore57.OrbitDegree`, `global_reduction` proves the four
+possible totals under chart and spectral hypotheses. It depends on the
+same two `native_decide` searches as `orbit_degree`. The fixed-cycle,
+partition and `pair_bound` proofs use only standard axioms.
+The commutative exclusion is unchanged. See [the proof scope](../order-135/README.md)
+and [the two-row constraint](../order-135/compatibility.md).
 
 ## What it relies on
 - No `sorry` anywhere.

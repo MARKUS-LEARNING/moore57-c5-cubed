@@ -50,13 +50,19 @@ the multiple of 3 is lost.
 The internal degree of a regular orbit is at most six. This excludes the
 case in `heis20b.py`. Both groups remain open.
 
-[OrbitDegree.lean](../lean/Moore135/OrbitDegree.lean) proves the local
-bound for an orbit labelled by either of the two explicit multiplication
-tables. Run `lean Moore135/OrbitDegree.lean` from `lean/` with Lean 4.37.1.
-The proof uses two `native_decide` computations, one per table. It checks
-coverage of the inverse pairs and proves the pruning rule. The fixed point
-argument, the passage from an abstract group to these coordinates, and
-the global count below are outside this Lean proof.
+Run `sh order-135/check-local.sh` from the repository root with Lean 4.37.1.
+The three standalone files use Std. They are separate from the commutative theorem.
+
+| File | Checked scope |
+|---|---|
+| [FixedCycles.lean](../lean/Moore135/FixedCycles.lean) | Pointwise fixation on two five-cycles, exclusion of exterior fixed points given the fixed-set data, and the mixed-order step |
+| [OrbitDegree.lean](../lean/Moore135/OrbitDegree.lean) | Degree bound and parity for a labelled regular orbit, using two compiler-backed searches |
+| [Reduction.lean](../lean/Moore135/Reduction.lean) | Partition into 24 orbits given compatible regular charts, possible totals given spectral inputs, and the two-row bound given quotient moments |
+
+These are conditional results. Deriving the prime-order data, constructing
+the labelled action from the abstract subgroup, and deriving the spectral
+and quotient inputs from the Moore graph remain hand arguments. The
+fixed-point lemmas are separate from the chart-based reduction.
 
 ### Why the orbit decomposition still holds
 
@@ -130,7 +136,20 @@ Indeed, two distinct commuting inverse pairs give a square through
 1, a, ab, b. Thus the total internal degree N is at most 8 + 20 × 6 = 128.
 This removes all 49 patterns with N = 138 and all 10 with N = 168 from
 `m27.py`. The surviving counts for N = 18, 48, 78, 108 are 2, 25, 70, 88.
-These are necessary conditions only.
+For clarity, the trace of the 26-orbit quotient is 4 + N. Its eigenvalues
+are 57 once, 7 with multiplicity r and −8 with multiplicity 25 − r, since
+the orbit-constant functions form an invariant subspace. Thus N + 147 = 15r.
+Together with parity and the cap, this gives exactly the four candidate totals.
+In the Lean definition `Spectral`, the congruence uses 9n + 1 in place of
+9n − 4 to keep arithmetic in the natural numbers.
+
+## Two degree-six orbits
+
+[The compatibility argument](compatibility.md) gives at most five neighbours
+per vertex across the pair. At equality the two rows sum to five on the
+four regular orbits next to F and four on the remaining eighteen. The
+local triangle and square constraints alone permit six cross neighbours.
+This restricts quotient rows without further reducing the 185 aggregate patterns.
 
 ## Programs
 
@@ -140,7 +159,8 @@ The Lean proof does not use these. They are working notes.
 |---|---|
 | `count.py` | Counts the possibilities for all five groups in a separate way. It finds none for the three commutative groups, and some for the other two |
 | `heis20b.py` | Tests one pattern for C5×((C3×C3)⋊C3). Some quotient tables survive, but the degree bound above excludes their lifts |
+| `compatibility.py` | Verifies two-orbit examples and compares their counts with the quotient constraint |
 | `orbit_degree.py` | Independently counts all admissible sets through degree eight |
 | `m27.py` | Lists counting patterns for C5×(C9⋊C3). 185 of the original 244 pass the degree bound |
 
-`count.py`, `m27.py` and `orbit_degree.py` need only Python 3. `heis20b.py` also needs SymPy.
+`count.py`, `m27.py`, `compatibility.py` and `orbit_degree.py` need only Python 3. `heis20b.py` also needs SymPy.
