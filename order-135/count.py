@@ -34,7 +34,8 @@ for kind in ['C27','C9xC3','C3^3','Heis','C9:C3']:
         L=[]
         for s in range(0,500):
             a1=F1+cent*s
-            if a1>500:break
+            # Only the pure P elements have the ten fixed points.
+            if a1 > (490 if F0 == 10 else 500):break
             if (a1+8*F0-65)%15: continue
             L.append((a1+8*F0-65)//15)
         if o==3:L=[1]

@@ -1,6 +1,7 @@
 # C5 x (C9:C3): line 0 = order 3 noncentral part (k0), lines 1..3 = order 9 (s,k). Per N2-type capacity: 20 orbits without x.
 import itertools
-P=[(s,k) for s in range(12) for k in range(12) if (s-k)%5==0 and 2*s+8*k<=40 and 45*k+5<=500 and 45*s<=500]
+# Pure order-nine elements fix ten points. Mixed elements retain the 500 bound.
+P=[(s,k) for s in range(12) for k in range(12) if (s-k)%5==0 and 2*s+8*k<=40 and 45*k+5<=500 and 45*s<=490]
 ok=0;out=[]
 for k0 in (0,5):
   for t in itertools.combinations_with_replacement(P,3):

@@ -590,7 +590,7 @@ theorem no_comm_135 {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) 
   haveI : Fintype A := Fintype.ofFinite A
   have hcn : ∀ u v, Fintype.card (G.commonNeighbors u v) = (univ.filter fun a => G.Adj u a ∧ G.Adj v a).card := by
     intro u v; rw [Fintype.card_subtype]; congr 1
-  have hm : IsMoore G.Adj 57 := by
+  have hm : Ab.IsMoore G.Adj 57 := by
     refine ⟨fun u v h => h.symm, fun u => G.loopless.irrefl u, fun u => ?_, fun u v c h1 h2 h3 => ?_, fun u v hne hna => ?_⟩
     · rw [← hG.regular u, ← SimpleGraph.card_neighborFinset_eq_degree]; congr 1; ext w; simp
     · have := hG.of_adj u v h1
@@ -628,7 +628,7 @@ theorem no_comm_135_subgroup {V : Type*} [Fintype V] (G : SimpleGraph V) [Decida
     (hH : Nat.card H = 135) (hc : ∀ a ∈ H, ∀ b ∈ H, a * b = b * a) : False := by
   classical
   letI : CommGroup H := { (inferInstance : Group H) with mul_comm := fun a b => Subtype.ext (hc a a.2 b b.2) }
-  exact no_comm_135 G (moore_isSRG G hcard hreg hdiam) hH H.subtype H.subtype_injective
+  exact no_comm_135 G (Ab.moore_isSRG G hcard hreg hdiam) hH H.subtype H.subtype_injective
 end Moore57
 
 #print axioms Moore57.no_comm_135
