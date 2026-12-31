@@ -101,8 +101,19 @@ private def certificate (m : MulTable) : Prop :=
   (∀ a : Fin 135, a.val ≠ 0 → a.val ∈ (pairs m).flatten) ∧
   check m [] (pairs m) = true
 
+private theorem pair_length {m : MulTable} (ps : List (List Nat))
+    (sub : ps ⊆ pairs m) : ps.flatten.length = 2 * ps.length := by
+  induction ps with
+  | nil => rfl
+  | cons p ps ih =>
+    have tail := ih (fun _ hx => sub (List.mem_cons_of_mem _ hx))
+    obtain ⟨a, _, hp⟩ := List.mem_flatMap.mp (sub (List.mem_cons_self (a := p) (l := ps)))
+    obtain ⟨b, _, rfl⟩ := List.mem_map.mp hp
+    simp only [List.flatten_cons, List.length_append, List.length_cons, List.length_nil]
+    omega
+
 private theorem bound {m : MulTable} (cert : certificate m)
-    {s : List Nat} (h : Local m s) : s.length ≤ 6 := by
+    {s : List Nat} (h : Local m s) : s.length ≤ 6 ∧ s.length % 2 = 0 := by
   let chosen := (pairs m).filter fun p => p.all fun x => decide (x ∈ s)
   have sub : chosen.Sublist (pairs m) := List.filter_sublist
   have nd : chosen.flatten.Nodup := by
@@ -128,15 +139,27 @@ private theorem bound {m : MulTable} (cert : certificate m)
     · simp [hx, iff.mp hx]
     · simp [hx, iff.mpr hx]
   have ok := check_sound m sub [] cert.2.2 (by simpa using clean_subset h inside nd)
-  exact Nat.le_trans (h.distinct.length_le_of_subset covers) (by simpa using ok)
+  have eq := Nat.le_antisymm (h.distinct.length_le_of_subset covers)
+    (nd.length_le_of_subset inside)
+  rw [eq]
+  exact ⟨by simpa using ok, by rw [pair_length chosen sub.subset]; omega⟩
+
+private theorem certHeis : certificate heis := by unfold certificate; native_decide
+private theorem certM27 : certificate m27 := by unfold certificate; native_decide
+
+theorem even_degree {m : MulTable} (model : m = heis ∨ m = m27)
+    {s : List Nat} (h : Local m s) : s.length % 2 = 0 := by
+  rcases model with rfl | rfl
+  · exact (bound certHeis h).2
+  · exact (bound certM27 h).2
 
 /-- Internal degree bound for the exponent-three model. -/
 theorem heis_degree {s : List Nat} (h : Local heis s) : s.length ≤ 6 :=
-  bound (by unfold certificate; native_decide) h
+  (bound certHeis h).1
 
 /-- Internal degree bound for the exponent-nine model. -/
 theorem m27_degree {s : List Nat} (h : Local m27 s) : s.length ≤ 6 :=
-  bound (by unfold certificate; native_decide) h
+  (bound certM27 h).1
 
 /-- A regular orbit labelled by codes 0 through 134. Only the action laws
 needed on this orbit and the local girth hypotheses are required. -/
