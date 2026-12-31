@@ -26,9 +26,20 @@ No symmetry assumed (Holonomy/Main.lean). A condition on the graph, not a contra
 - `Holonomy.loopGroup_groups`: **assuming `PrimitiveGroupsOfDegree56`**, that group contains A56 or is PSL(3,4).2_2 or PSL(3,4).2^2.
 - `Holonomy.not_in_group_of_derangements`: the matchings do not all lie in a group where only the identity fixes a point (known before).
 
+## Separate local computation for order 135
+
+Run `lean Moore135/OrbitDegree.lean` separately with the pinned toolchain.
+This module imports only Std and is outside the default root imports.
+`Moore57.OrbitDegree.orbit_degree` bounds the number of neighbours of the
+base vertex in a labelled regular orbit by six. Read `Orbit` for the action
+and girth hypotheses. The two multiplication tables are explicit. Each
+requires one `native_decide` computation, so this result trusts the compiler.
+The proof of `no_comm_135_subgroup` has no dependency on this computation.
+See [the counting argument](../order-135/README.md) for the application.
+
 ## What it relies on
 - No `sorry` anywhere.
-- C5 x C5 x C5 and order 135: only propext, Classical.choice, Quot.sound (Lean's standard three). No `native_decide`, no added axiom.
+- C5 x C5 x C5 and the commutative order 135 exclusion: only propext, Classical.choice, Quot.sound (Lean's standard three). No `native_decide`, no added axiom.
 - C25⋊C5: the same three, and `native_decide` 64 times (Moore125/Run0 to Run7). So this proof also trusts Lean's compiler.
   The search program that it runs is proved correct in Moore125/Sound.lean.
 - Holonomy: only the standard three axioms, no `native_decide`.
