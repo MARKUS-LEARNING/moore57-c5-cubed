@@ -26,6 +26,15 @@ No symmetry assumed (Holonomy/Main.lean). A condition on the graph, not a contra
 - `Holonomy.loopGroup_groups`: **assuming `PrimitiveGroupsOfDegree56`**, that group contains A56 or is PSL(3,4).2_2 or PSL(3,4).2^2.
 - `Holonomy.not_in_group_of_derangements`: the matchings do not all lie in a group where only the identity fixes a point (known before).
 
+## Import compatibility and displacement
+
+Run `lake build Moore135.Integration` to import all five project libraries
+together with the standalone order-135 modules. The helper definitions in
+`Moore135/Graph.lean` now live under `Moore57.Ab` to avoid collisions with
+`Moore.Trace` and related modules. Both public commutative exclusion names
+are unchanged. The default `Moore135` target includes
+`Moore57.Ab.displacement_le_490`, which uses the three standard axioms.
+
 ## Separate local computation for order 135
 
 Run `sh ../order-135/check-local.sh` here with the pinned toolchain.

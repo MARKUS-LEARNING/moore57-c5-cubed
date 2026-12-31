@@ -143,13 +143,65 @@ Together with parity and the cap, this gives exactly the four candidate totals.
 In the Lean definition `Spectral`, the congruence uses 9n + 1 in place of
 9n − 4 to keep arithmetic in the natural numbers.
 
+## A sharper bound when ten vertices are fixed
+
+[Displacement.lean](../lean/Moore135/Displacement.lean) proves
+`Moore57.Ab.displacement_le_490` with only the three standard Lean axioms.
+On a degree-57 Moore graph with 3250 vertices, any automorphism g fixing
+at least ten vertices moves at most 490 vertices to neighbours.
+
+Let M be the set moved to neighbours, n its size, and d(v) the number of
+neighbours of v in M. Fixed vertices have d = 0 by triangle exclusion.
+For v in M, its neighbours in M can only be its predecessor and successor
+under g. Otherwise an edge and its translate give a square. Thus d ≤ 2 on M.
+
+The Moore identity applied to the indicator of M gives
+
+$$
+\sum_v d(v)=57n,\qquad
+\sum_v d(v)^2 + \sum_{v\in M}d(v)=56n+n^2.
+$$
+
+Suppose n ≥ 494. Sum (50d − n)² over all vertices and add 2500d on M.
+The identities give 50n² + 140000n. Each fixed vertex contributes n²,
+and each vertex in M contributes at least (100 − n)² + 5000, the value
+at d = 2. This forces n(n² − 240n − 125000) ≤ 0, impossible for n ≥ 494.
+
+For the last three values use the integer inequality (d − 9)(d − 10) ≥ 0.
+Sum this product and add d on M. Each fixed vertex contributes 90 and
+each vertex in M contributes at least 58. The same identities give
+
+$$
+0 \le n^2 - 1085n + 291600.
+$$
+
+The right side is −54, −156 and −256 at 491, 492 and 493 respectively.
+
+### Application to C5 × (C9 ⋊ C3)
+
+A pure order-nine element g fixes the ten vertices of F. Its centralizer
+has size 45. In a regular orbit with internal connection set S, a vertex
+labelled a moves to a neighbour exactly when a⁻¹ga belongs to S. Each
+conjugate in S therefore contributes 45 vertices. Summing over the regular
+orbits gives n = 45s in the notation of `m27.py`. Hence s ≤ 10, excluding
+the line choice (s,k) = (11,1). Mixed elements retain the 500 bound.
+The application to the counting parameters is a hand argument.
+
+| Total N | After degree bound | After fixed-point bound |
+|---|---:|---:|
+| 18 | 2 | 2 |
+| 48 | 25 | 23 |
+| 78 | 70 | 54 |
+| 108 | 88 | 70 |
+| **Total** | **185** | **149** |
+
 ## Two degree-six orbits
 
 [The compatibility argument](compatibility.md) gives at most five neighbours
 per vertex across the pair. At equality the two rows sum to five on the
 four regular orbits next to F and four on the remaining eighteen. The
 local triangle and square constraints alone permit six cross neighbours.
-This restricts quotient rows without further reducing the 185 aggregate patterns.
+This restricts quotient rows without further reducing the 149 aggregate patterns.
 
 ## Programs
 
@@ -161,6 +213,6 @@ The Lean proof does not use these. They are working notes.
 | `heis20b.py` | Tests one pattern for C5×((C3×C3)⋊C3). Some quotient tables survive, but the degree bound above excludes their lifts |
 | `compatibility.py` | Verifies two-orbit examples and compares their counts with the quotient constraint |
 | `orbit_degree.py` | Independently counts all admissible sets through degree eight |
-| `m27.py` | Lists counting patterns for C5×(C9⋊C3). 185 of the original 244 pass the degree bound |
+| `m27.py` | Lists counting patterns for C5×(C9⋊C3). 149 of the original 244 pass both bounds |
 
 `count.py`, `m27.py`, `compatibility.py` and `orbit_degree.py` need only Python 3. `heis20b.py` also needs SymPy.

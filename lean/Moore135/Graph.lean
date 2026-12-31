@@ -9,7 +9,7 @@ import Mathlib.Tactic
 /-!
 # Facts about Moore graphs that do not involve a group
 -/
-namespace Moore57
+namespace Moore57.Ab
 open Finset Matrix
 
 /-- A graph of degree `k` and diameter 2 without triangles or 4-cycles. -/
@@ -199,4 +199,4 @@ theorem moore_isSRG {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) 
   · rw [hcn, key u v h.ne, if_pos h]
   · rw [hcn, key u v hne, if_neg h]
 
-end Moore57
+end Moore57.Ab
