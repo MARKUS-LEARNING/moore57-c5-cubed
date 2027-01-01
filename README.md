@@ -19,6 +19,11 @@ A fourth result assumes no symmetry at all, and **only part of it is proved in L
    - Lean narrows it to A56, S56 and two groups built from PSL(3,4), *assuming the published list of primitive groups of degree 56*.
    - A computer search, *not in Lean*, removes those two groups.
 
+A fifth result also assumes no symmetry, and is proved in Lean. It gives [two rules](structure-rules/README.md) that every such graph obeys:
+
+5. Two copies of the Hoffman–Singleton graph inside it, with no point in common, have **0 joins between them or at least 4**. And
+   **any 9 of the 57 branches** around a point form a connected piece that cannot be coloured with two colours.
+
 There are also [explicit partial graphs](partial-graphs/README.md) with 21 and 22 of the 57 branches. The largest we found in print has 20.
 None of ours can be extended, so they are not evidence for or against the full graph. They are checked by programs, not in Lean.
 
@@ -28,10 +33,10 @@ None of ours can be extended, so they are not evidence for or against the full g
 
 | Question | Answer |
 |---|---|
-| Are the proofs checked? | Results 1 to 3: yes, Lean accepts all three, with no `sorry`. Result 4: only in part. Its last step is a computer search, run by two programs that agree (see [no-symmetry](no-symmetry/README.md#what-each-part-rests-on)). |
-| What do they trust? | Results 1 and 2: only Lean's three standard axioms, no `native_decide`. Result 3 also trusts Lean's compiler, because it uses `native_decide` to run one computer search (see [order-125](order-125/README.md#what-it-relies-on)). Result 4: the Lean part uses only the three standard axioms; the last step trusts the search programs and a short hand argument. |
-| Do they assume results from papers? | Results 1 to 3: no. What is not in Mathlib is proved here. Result 4: yes, one, the published list of primitive groups of degree 56. Its first part, that the group is primitive, assumes nothing. |
-| Are they new? | They appear to be. Searches of arXiv, Zenodo and GitHub on 29 December 2026 (C5×C5×C5) and 30 December 2026 (order 135) found no earlier exclusion of these groups. For C25⋊C5, no earlier statement of result 3 was found on 30 December 2026, but parts of its proof are not new (see [order-125](order-125/README.md#earlier-work)). For result 4, no earlier statement in full was found on 30 December 2026, but Hughes had already proved part of "primitive" (see [no-symmetry](no-symmetry/README.md#earlier-work)). The searches could have missed one, and one repository could not be read (see [Related work](#related-work)). |
+| Are the proofs checked? | Results 1 to 3: yes, Lean accepts all three, with no `sorry`. Result 4: only in part. Its last step is a computer search, run by two programs that agree (see [no-symmetry](no-symmetry/README.md#what-each-part-rests-on)). Result 5: yes, by Lean. |
+| What do they trust? | Results 1 and 2: only Lean's three standard axioms, no `native_decide`. Result 3 also trusts Lean's compiler, because it uses `native_decide` to run one computer search (see [order-125](order-125/README.md#what-it-relies-on)). Result 4: the Lean part uses only the three standard axioms; the last step trusts the search programs and a short hand argument. Result 5: only the three standard axioms. |
+| Do they assume results from papers? | Results 1 to 3: no. What is not in Mathlib is proved here. Result 4: yes, one, the published list of primitive groups of degree 56. Its first part, that the group is primitive, assumes nothing. Result 5: no. |
+| Are they new? | They appear to be. Searches of arXiv, Zenodo and GitHub on 29 December 2026 (C5×C5×C5) and 30 December 2026 (order 135) found no earlier exclusion of these groups. For C25⋊C5, no earlier statement of result 3 was found on 30 December 2026, but parts of its proof are not new (see [order-125](order-125/README.md#earlier-work)). For result 4, no earlier statement in full was found on 30 December 2026, but Hughes had already proved part of "primitive" (see [no-symmetry](no-symmetry/README.md#earlier-work)). Result 5 was not found in the literature we checked, which is not a claim that it is new (see [structure-rules](structure-rules/README.md#earlier-work)). The searches could have missed one, and one repository could not be read (see [Related work](#related-work)). |
 | Has an expert reviewed them? | No. Neither the statements nor the claims of novelty have been reviewed. |
 | How were they made? | With heavy use of AI (artificial intelligence): Claude, made by Anthropic, did the searches, the proofs and the Lean code. |
 
@@ -45,7 +50,7 @@ Hoffman and Singleton showed that a Moore graph of diameter 2 must have degree 2
 the pentagon, the Petersen graph and the Hoffman–Singleton graph. Nobody knows about 57.
 
 One way in is to ask which symmetries such a graph could have. This repository rules out four
-candidate groups, and narrows a fifth. The fourth result goes another way: it does not assume any symmetry.
+candidate groups, and narrows a fifth. The fourth and fifth results go another way: they do not assume any symmetry.
 
 ## The theorems
 
@@ -128,9 +133,9 @@ lake build
 ```
 
 The build takes about 20 minutes on 4 cores once Mathlib is downloaded. Most of that is the search for C25⋊C5. To check only the
-first two results, which takes a few minutes, run `lake build Moore Moore135` instead. For the Lean part of the fourth, run `lake build Holonomy` (about 2 minutes).
+first two results, which takes a few minutes, run `lake build Moore Moore135` instead. For the Lean part of the fourth, run `lake build Holonomy` (about 2 minutes). For the fifth, run `lake build Rules`.
 
-The output lists the axioms each final theorem uses. For the first two results and the Lean part of the fourth they are `propext`, `Classical.choice` and
+The output lists the axioms each final theorem uses. For the first two results, the Lean part of the fourth and the fifth they are `propext`, `Classical.choice` and
 `Quot.sound`. For C25⋊C5 there are 64 more, one for each `native_decide`.
 
 ## What is here
@@ -141,6 +146,7 @@ The output lists the axioms each final theorem uses. For the first two results a
 | [`order-135/`](order-135) | The order 135 proof for a human reader, and the programs behind it |
 | [`order-125/`](order-125) | The C25⋊C5 proof for a human reader, and separate programs that check its search |
 | [`no-symmetry/`](no-symmetry) | The result that assumes no symmetry: the argument, the two search programs and their logs |
+| [`structure-rules/`](structure-rules) | The two rules with no symmetry assumed: statements, proofs for a human reader, and earlier work |
 | [`partial-graphs/`](partial-graphs) | Partial graphs with 21 and 22 branches, and the programs that find and check them |
 | [`search/`](search) | The original computer searches for C5×C5×C5, and the generator of the certificates that Lean checks |
 | [`order-275/`](order-275) | Side work on a group of order 275. **Not a new result**, see below |

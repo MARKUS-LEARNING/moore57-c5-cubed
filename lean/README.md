@@ -26,6 +26,10 @@ No symmetry assumed (Holonomy/Main.lean). A condition on the graph, not a contra
 - `Holonomy.loopGroup_groups`: **assuming `PrimitiveGroupsOfDegree56`**, that group contains A56 or is PSL(3,4).2_2 or PSL(3,4).2^2.
 - `Holonomy.not_in_group_of_derangements`: the matchings do not all lie in a group where only the identity fixes a point (known before).
 
+Two rules, no symmetry assumed (Rules/Main.lean). See ../structure-rules/README.md.
+- `Moore57.joins_zero_or_at_least_four`: two disjoint sets of 50 points with inner degree 7 have 0 or at least 4 joins between them.
+- `Moore57.nine_branches`: 9 branches around a point form a connected graph that is not 2-colourable.
+
 ## Import compatibility and displacement
 
 Run `lake build Moore135.Integration` to import all five project libraries
@@ -52,7 +56,7 @@ and [the two-row constraint](../order-135/compatibility.md).
 - C5 x C5 x C5 and the commutative order 135 exclusion: only propext, Classical.choice, Quot.sound (Lean's standard three). No `native_decide`, no added axiom.
 - C25⋊C5: the same three, and `native_decide` 64 times (Moore125/Run0 to Run7). So this proof also trusts Lean's compiler.
   The search program that it runs is proved correct in Moore125/Sound.lean.
-- Holonomy: only the standard three axioms, no `native_decide`.
+- Holonomy and Rules: only the standard three axioms, no `native_decide`.
 - Outside results: one, and only in `Holonomy.loopGroup_groups`: the published list of primitive groups of degree 56, written as a hypothesis of the theorem.
   Everything else not in Mathlib is proved in these files.
 - Not in Lean: the computer search that removes the two PSL(3,4) groups (../no-symmetry).
@@ -87,7 +91,11 @@ and [the two-row constraint](../order-135/compatibility.md).
 | Holonomy/System.lean | counting, and divisibility by 5 |
 | Holonomy/Data.lean, Holonomy/Groups.lean | generators of the seven smaller groups; five of them are excluded |
 | Holonomy/Main.lean | final theorems with no symmetry assumed |
+| Rules/Part.lean | the eigenvalue limits -8 and 7 for any weights on the points |
+| Rules/JoinGap.lean | the join rule |
+| Rules/Branches.lean | the 9-branch rule |
+| Rules/Main.lean | both rules, in Mathlib's terms |
 
-`Moore125` builds on `Moore`. `Moore135` and `Holonomy` stand alone. It repeats some definitions of `Moore` under the same names, so do not import both in one file.
+`Moore125` builds on `Moore`, and `Rules` on `Moore135/Graph.lean`. `Moore135` and `Holonomy` stand alone. It repeats some definitions of `Moore` under the same names, so do not import both in one file.
 
 The certificates come from ../search/gen.cpp and ../search/mkdata.py, which need not be trusted.
