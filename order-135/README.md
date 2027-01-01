@@ -216,3 +216,5 @@ The Lean proof does not use these. They are working notes.
 | `m27.py` | Lists counting patterns for C5×(C9⋊C3). 149 of the original 244 pass both bounds |
 
 `count.py`, `m27.py`, `compatibility.py` and `orbit_degree.py` need only Python 3. `heis20b.py` also needs SymPy.
+
+[The N = 108 witnesses](n108.md) show why the quotient and pairwise tests leave all 70 patterns at that total open.
