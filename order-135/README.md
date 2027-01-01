@@ -12,8 +12,8 @@ There are five groups of order 135, each of the form C5×P with P of order 27. T
 | C135 | Yes | Impossible, checked in Lean |
 | C45×C3 | Yes | Impossible, checked in Lean |
 | C15×C3×C3 | Yes | Impossible, checked in Lean |
-| C5×((C3×C3)⋊C3) | No | **Open** |
-| C5×(C9⋊C3) | No | **Open** |
+| C5×((C3×C3)⋊C3) | No | **Open**, [one counting pattern left](#what-the-counting-leaves) |
+| C5×(C9⋊C3) | No | **Open**, [51 counting patterns left](#what-the-counting-leaves) |
 
 ## The idea
 
@@ -135,7 +135,8 @@ Their eight incidences occupy four different orbits of degree two.
 Indeed, two distinct commuting inverse pairs give a square through
 1, a, ab, b. Thus the total internal degree N is at most 8 + 20 × 6 = 128.
 This removes all 49 patterns with N = 138 and all 10 with N = 168 from
-`m27.py`. The surviving counts for N = 18, 48, 78, 108 are 2, 25, 70, 88.
+the original 244 in `m27.py`. At this stage the counts for N = 18, 48, 78, 108 are
+2, 25, 70, 88. [A further test](#what-the-counting-leaves) lowers them.
 For clarity, the trace of the 26-orbit quotient is 4 + N. Its eigenvalues
 are 57 once, 7 with multiplicity r and −8 with multiplicity 25 − r, since
 the orbit-constant functions form an invariant subspace. Thus N + 147 = 15r.
@@ -187,13 +188,54 @@ orbits gives n = 45s in the notation of `m27.py`. Hence s ≤ 10, excluding
 the line choice (s,k) = (11,1). Mixed elements retain the 500 bound.
 The application to the counting parameters is a hand argument.
 
-| Total N | After degree bound | After fixed-point bound |
-|---|---:|---:|
-| 18 | 2 | 2 |
-| 48 | 25 | 23 |
-| 78 | 70 | 54 |
-| 108 | 88 | 70 |
-| **Total** | **185** | **149** |
+The table in the next section gives the effect on the counts.
+
+## What the counting leaves
+
+These are hand arguments and programs, not Lean. They exclude neither group.
+
+Use the notation of `m27.py`. The quotient of P by its centre is C3×C3, which has four
+lines. Line i has a pair (sᵢ, kᵢ): over the 24 regular orbits, sᵢ inner neighbours in each
+conjugacy class of P on that line, and kᵢ in each class obtained from these by multiplying
+by an element of order 5. Put dᵢ = sᵢ − kᵢ and D = d₁ + d₂ + d₃ + d₄. Every dᵢ is a multiple of 5.
+
+### The characters that see both factors
+
+Take a character that is nontrivial on C5 and, on C3×C3, is nontrivial with value 1 on
+line i. On the 24 regular orbits the eigenvalues are 7 and −8, so its trace is 15m − 192 for some m.
+The four orbits with the central steps contribute −2, line i contributes 2dᵢ, and every
+other line contributes −dⱼ. So
+
+$$
+-2+2d_i-(D-d_i)=15m-192,\qquad\text{hence}\qquad 3d_i-D\equiv 5 \pmod{15}.
+$$
+
+As dᵢ is a multiple of 5, this says that **D leaves remainder 10 on division by 15**.
+
+### C5 × (C9 ⋊ C3): 51 patterns
+
+| Total N | After degree bound | After fixed-point bound | After these characters |
+|---|---:|---:|---:|
+| 18 | 2 | 2 | 0 |
+| 48 | 25 | 23 | 8 |
+| 78 | 70 | 54 | 19 |
+| 108 | 88 | 70 | 24 |
+| **Total** | **185** | **149** | **51** |
+
+**Correction, January 2027.** This page used to say that 149 patterns survive. `m27.py` tested only the characters
+that are trivial on C5. `count.py` already tested the others, so the two programs disagreed.
+
+### C5 × ((C3×C3) ⋊ C3): one pattern
+
+Here every element of P except 1 has order 3, so every sᵢ is 0. Two inverse pairs on one line give a
+square, so each of the 20 orbits without a central step has at most one pair on each line.
+This gives 8kᵢ ≤ 40. As kᵢ is a multiple of 5, it is 0 or 5. If j lines have kᵢ = 5, then N = 8 + 40j. The condition
+N ≡ 3 mod 15 leaves j = 1 or 4, and j = 4 gives N = 168, above the cap of 128. So j = 1 and **N = 48**.
+
+The one full line has 20 pairs for 20 orbits, one in each. So **every point has exactly two neighbours
+in its own regular orbit**. The symmetries of P permute the four lines, so this is a single pattern.
+
+`characters.py` checks both counts with every irreducible character, in both eigenspaces.
 
 ## Two degree-six orbits
 
@@ -201,7 +243,7 @@ The application to the counting parameters is a hand argument.
 per vertex across the pair. At equality the two rows sum to five on the
 four regular orbits next to F and four on the remaining eighteen. The
 local triangle and square constraints alone permit six cross neighbours.
-This restricts quotient rows without further reducing the 149 aggregate patterns.
+This restricts quotient rows without further reducing the 51 aggregate patterns.
 
 ## Programs
 
@@ -213,8 +255,10 @@ The Lean proof does not use these. They are working notes.
 | `heis20b.py` | Tests one pattern for C5×((C3×C3)⋊C3). Some quotient tables survive, but the degree bound above excludes their lifts |
 | `compatibility.py` | Verifies two-orbit examples and compares their counts with the quotient constraint |
 | `orbit_degree.py` | Independently counts all admissible sets through degree eight |
-| `m27.py` | Lists counting patterns for C5×(C9⋊C3). 149 of the original 244 pass both bounds |
+| `m27.py` | Lists counting patterns for C5×(C9⋊C3). Of the original 244, 149 pass both bounds and 51 pass every character test |
+| `characters.py` | Separate test of both open groups against every irreducible character. Finds the same 51 patterns, and one for C5×((C3×C3)⋊C3) |
 
-`count.py`, `m27.py`, `compatibility.py` and `orbit_degree.py` need only Python 3. `heis20b.py` also needs SymPy.
+`count.py`, `m27.py`, `characters.py`, `compatibility.py` and `orbit_degree.py` need only Python 3. `heis20b.py` also needs SymPy.
 
-[The N = 108 witnesses](n108.md) show why the quotient and pairwise tests leave all 70 patterns at that total open.
+[The N = 108 witnesses](n108.md) show that the quotient and pairwise tests
+alone exclude none of the 70 patterns that pass both bounds at that total. The character test above excludes 46 of them.

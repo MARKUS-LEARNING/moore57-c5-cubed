@@ -159,11 +159,13 @@ def test(E):
 
 if __name__ == '__main__':
     quotient()
-    patterns = [o for o in m27.out if o[2] == 108]
+    patterns = [o for o in m27.before if o[2] == 108]
     data = (ROOT / 'n108.jsonl').read_text().splitlines()
     require(len(patterns) == len(data) == 70, 'patterns')
     results = [test(internal(pattern, json.loads(row)))
                for pattern, row in zip(patterns, data)]
     print('Checked 70 assignments and 19320 pair extensions')
+    alive = [i for i, o in enumerate(patterns, 1) if o in m27.out]
+    print(len(alive), 'of the 70 patterns pass every character test, lines', *alive)
     for k, counts in enumerate(zip(*results), 3):
         print('Squares meeting', k, 'orbits:', min(counts), 'to', max(counts))
