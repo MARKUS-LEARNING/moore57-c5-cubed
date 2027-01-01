@@ -26,8 +26,9 @@ No symmetry assumed (Holonomy/Main.lean). A condition on the graph, not a contra
 - `Holonomy.loopGroup_groups`: **assuming `PrimitiveGroupsOfDegree56`**, that group contains A56 or is PSL(3,4).2_2 or PSL(3,4).2^2.
 - `Holonomy.not_in_group_of_derangements`: the matchings do not all lie in a group where only the identity fixes a point (known before).
 
-Two rules, no symmetry assumed (Rules/Main.lean). See ../structure-rules/README.md.
+Three rules, no symmetry assumed (Rules/Main.lean and Rules/Eight.lean). See ../structure-rules/README.md.
 - `Moore57.joins_zero_or_at_least_four`: two disjoint sets of 50 points with inner degree 7 have 0 or at least 4 joins between them.
+- `Moore57.eight_branches`: each component in 8 branches has size 56t with 2 ≤ t ≤ 8 and meets each branch in 7t points.
 - `Moore57.nine_branches`: 9 branches around a point form a connected graph that is not 2-colourable.
 
 ## Import compatibility and displacement
@@ -94,7 +95,8 @@ and [the two-row constraint](../order-135/compatibility.md).
 | Rules/Part.lean | the eigenvalue limits -8 and 7 for any weights on the points |
 | Rules/JoinGap.lean | the join rule |
 | Rules/Branches.lean | the 9-branch rule |
-| Rules/Main.lean | both rules, in Mathlib's terms |
+| Rules/Main.lean | the join and 9-branch rules in Mathlib's terms |
+| Rules/Eight.lean | the 8-branch rule and the obstruction modulo 29 |
 
 `Moore125` builds on `Moore`, and `Rules` on `Moore135/Graph.lean`. `Moore135` and `Holonomy` stand alone. It repeats some definitions of `Moore` under the same names, so do not import both in one file.
 
