@@ -19,6 +19,9 @@ A fourth result assumes no symmetry at all, and **only part of it is proved in L
    - Lean narrows it to A56, S56 and two groups built from PSL(3,4), *assuming the published list of primitive groups of degree 56*.
    - A computer search, *not in Lean*, removes those two groups.
 
+There are also [explicit partial graphs](partial-graphs/README.md) with 21 and 22 of the 57 branches. The largest we found in print has 20.
+None of ours can be extended, so they are not evidence for or against the full graph. They are checked by programs, not in Lean.
+
 **This does not settle whether the graph exists.** That question, open since Hoffman and Singleton (1960), stays open.
 
 ## Status
@@ -138,6 +141,7 @@ The output lists the axioms each final theorem uses. For the first two results a
 | [`order-135/`](order-135) | The order 135 proof for a human reader, and the programs behind it |
 | [`order-125/`](order-125) | The C25⋊C5 proof for a human reader, and separate programs that check its search |
 | [`no-symmetry/`](no-symmetry) | The result that assumes no symmetry: the argument, the two search programs and their logs |
+| [`partial-graphs/`](partial-graphs) | Partial graphs with 21 and 22 branches, and the programs that find and check them |
 | [`search/`](search) | The original computer searches for C5×C5×C5, and the generator of the certificates that Lean checks |
 | [`order-275/`](order-275) | Side work on a group of order 275. **Not a new result**, see below |
 
@@ -167,6 +171,8 @@ The output lists the axioms each final theorem uses. For the first two results a
   The third case is not settled here.
 - P. Müller and G. P. Nagy, [arXiv:1005.1598](https://arxiv.org/abs/1005.1598): sets of permutations of which exactly one takes x to y. One step of result 4 is
   an argument of their kind.
+- D. H. Smith and R. Montemanni, [*Potential Subgraphs of the Missing Moore Graph*](https://www.mdpi.com/2073-8994/16/12/1563), 2024: partial graphs with up to 20 branches.
+  See [partial-graphs](partial-graphs/README.md).
 - D. H. Smith and R. Montemanni, 2026: the matchings cannot come from a group of derangements. See [no-symmetry](no-symmetry/README.md#earlier-work).
 - V3R1T4S [pull request 770](https://github.com/elder-plinius/V3R1T4S/pull/770), a submission dated 26 October 2026 and
   since closed. It claims to exclude C11×C5×C5 (order 275) and C7×C5×C5 (order 175), and gives restrictions on C55, C65
