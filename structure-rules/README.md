@@ -1,6 +1,6 @@
-# Two rules with no symmetry assumed
+# Three rules with no symmetry assumed
 
-Every Moore graph of degree 57, if one exists, obeys both rules. Both are proved in Lean. **They do not settle whether the graph exists,
+Every Moore graph of degree 57, if one exists, obeys all three rules. All three are proved in Lean. **They do not settle whether the graph exists,
 and they exclude no group of symmetries.**
 
 ## The rules
@@ -14,7 +14,14 @@ Whether the degree 57 graph must contain such a copy at all is not known.
 the joins between them. This piece of 504 points is **connected**, and it **cannot be coloured with two colours** so that joined
 points always differ.
 
-In Lean, from [`lean/Rules/Main.lean`](../lean/Rules/Main.lean), using only Mathlib's own definitions:
+**The 8-branch rule.** Take any 8 branches. Every component has **56t points for an integer t ≥ 2**.
+It meets each selected branch in 7t points. Every point in each of the other 49 branches has exactly t neighbours in the component.
+The [Lean theorem](../lean/Rules/Eight.lean) `Moore57.eight_branches` applies to any nonempty union of components.
+
+Thus there are at most four components. If disconnected, the only splits left by this count, in units of 56, are
+2+6, 3+5, 4+4, 2+2+4, 2+3+3 and 2+2+2+2. Whether any can occur remains open.
+
+The first two statements in Lean, from [`lean/Rules/Main.lean`](../lean/Rules/Main.lean), using only Mathlib's own definitions:
 
 ```lean
 theorem Moore57.joins_zero_or_at_least_four (hcard : Fintype.card V = 3250) (hreg : G.IsRegularOfDegree 57)
@@ -52,14 +59,38 @@ and *n* for the sum of the squares. If the numbers add up to 0, then −8*n* ≤
   stretches these numbers by −8 everywhere. Take a point of a tenth branch. Its own number is 0, so the numbers of its neighbours add up to 0. But it has
   one neighbour in each of the 9 branches, and nine numbers +1 or −1 add up to an odd number. ∎
 
+**The 8-branch rule.** Write U for the 448 points and P for a nonempty union of components.
+As in the connectivity proof, put |U \ P| on P, −|P| on the rest of U and 0 elsewhere.
+Now *q* = 7*n*. Equality forces the graph to stretch these weights by 7, since the sum of squares
+of the neighbour sums minus 7 times the weights (squaring each difference) is zero.
+Thus every point outside U sends the fraction |P|/448 of its joins into U to P.
+A point in an unselected branch has 8 such joins, so |P| = 56t for an integer t.
+Each of the eight selected neighbours of the root has 56 such joins, giving 7t points per branch.
+
+Suppose t = 1. Let A be the adjacency matrix on P, J the all-ones matrix and K the matrix recording
+membership in the same branch, including the diagonal. Then
+
+$$A^2 + A = 7I + J - K.$$
+
+Indeed, each point has degree 7. Two points in the same branch have their unique common neighbour
+at the parent outside U. For different branches, a nonadjacent pair must have its common neighbour in P.
+It cannot lie in U outside P by the cut, cannot be a common parent, and a point in an unselected branch
+has only one neighbour in P. Adjacent pairs have no common neighbour.
+
+Work modulo 29. Set T = A + 15I, so T² = J − K since 30 ≡ 1 and 225 ≡ −7.
+Regularity gives TJ = JT, hence TK = KT. Each branch has seven points in P, so
+(J − K)K = 7(J − K). Consequently D = T(7I − K) satisfies D² = 0 and has trace zero.
+But AK has zero diagonal because no two points of a branch are joined. Each diagonal entry of D
+is 15·6, giving trace 56·90 ≡ 23 modulo 29, a contradiction. ∎
+
 ## What is proved, and what it rests on
 
-Both theorems use only Lean's three standard axioms, with no `sorry` and no `native_decide`. They assume no result from a paper. To check only them, run
+All three theorems use only Lean's three standard axioms, with no `sorry` and no `native_decide`. They assume no result from a paper. To check only them, run
 `lake build Rules` in [`lean/`](../lean).
 
 ## Earlier work
 
-**Neither rule was found in the literature we checked.** That is not a claim that they are new: the search was short, the proofs use standard tools, and
+**The earlier search covered the join and 9-branch rules only.** It found neither rule. That is not a claim that they are new: the search was short, the proofs use standard tools, and
 some sources come close.
 
 - **T. B. Hughes, [moore-graph-57](https://github.com/mathdiscoveries/moore-graph-57), December 2026, with a Lean proof: the closest to the 9-branch rule.** It proves that a
@@ -74,4 +105,4 @@ some sources come close.
   ([survey](https://arxiv.org/abs/2102.11142)), are well known.
 - **Not read:** *Sylvester graph and Moore graphs*, which could not be opened, and the repository `LING71671/moore57`.
 
-Made with heavy use of AI: Claude, by Anthropic, found the proofs and wrote the Lean code and this page. No expert has reviewed it.
+Made with heavy use of AI: Claude, by Anthropic, contributed the join and 9-branch rules. OpenAI Codex contributed the 8-branch rule. No expert has reviewed it.
