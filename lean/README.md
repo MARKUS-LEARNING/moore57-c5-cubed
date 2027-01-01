@@ -30,6 +30,9 @@ Two rules, no symmetry assumed (Rules/Main.lean). See ../structure-rules/README.
 - `Moore57.joins_zero_or_at_least_four`: two disjoint sets of 50 points with inner degree 7 have 0 or at least 4 joins between them.
 - `Moore57.nine_branches`: 9 branches around a point form a connected graph that is not 2-colourable.
 
+Regular spreads on PG(3,7) (RegularSpread/Klein.lean). Not a statement about graphs: the step from the graph to this is on paper, see ../projective-space/README.md.
+- `RegularSpread.no_regular_spread_assignment`: no choice of planes in the 6-dimensional space of the Klein quadric over 7 elements obeys the list `Rules`.
+
 ## Import compatibility and displacement
 
 Run `lake build Moore135.Integration` to import all five project libraries
@@ -56,7 +59,7 @@ and [the two-row constraint](../order-135/compatibility.md).
 - C5 x C5 x C5 and the commutative order 135 exclusion: only propext, Classical.choice, Quot.sound (Lean's standard three). No `native_decide`, no added axiom.
 - C25⋊C5: the same three, and `native_decide` 64 times (Moore125/Run0 to Run7). So this proof also trusts Lean's compiler.
   The search program that it runs is proved correct in Moore125/Sound.lean.
-- Holonomy and Rules: only the standard three axioms, no `native_decide`.
+- Holonomy, Rules and RegularSpread: only the standard three axioms, no `native_decide`.
 - Outside results: one, and only in `Holonomy.loopGroup_groups`: the published list of primitive groups of degree 56, written as a hypothesis of the theorem.
   Everything else not in Mathlib is proved in these files.
 - Not in Lean: the computer search that removes the two PSL(3,4) groups (../no-symmetry).
